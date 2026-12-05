@@ -1,0 +1,1848 @@
+<!DOCTYPE html><html class="ua_js_no ua_css_standard" lang="ru"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Правила проведения конкурса «Хакатон: агентизация платежей с MCP ЮKassa» (далее — Правила) | ЮMoney</title><link rel="shortcut icon" href="/favicon.ico"><script nonce="ta4TlIAG49YcXgTjatKVug==">(function(e,c){e[c]=e[c].replace(/(ua_js_)no/g,"$1yes");})(document.documentElement,"className");(function(d,n){d.documentElement.className+=" ua_svg_"+(d[n]&&d[n]("http://www.w3.org/2000/svg","svg").createSVGRect?"yes":"no");})(document,"createElementNS");</script><script nonce="ta4TlIAG49YcXgTjatKVug==">(function() {'use-strict';var numberOfSentRequests = 0;var MAXIMUM_REQUESTS = 10;var teamHash = "3c38d033466621cac31b7113b38fcfe9";var sendError = function(message, url, line, col, error) {var req = new XMLHttpRequest();if (req && numberOfSentRequests < MAXIMUM_REQUESTS) {numberOfSentRequests += 1;req.open("POST", "https://yoomoney.ru/ajax/makeupd/client-js-monitoring", true);req.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");req.send("url=" + encodeURIComponent(location.href) + "&stacktrace=" + encodeURIComponent(error.stack) + "&userAgent=" + encodeURIComponent(navigator.userAgent) + "&teamHash=" + encodeURIComponent(teamHash));}};window.onerror = sendError;})();</script><script nonce="ta4TlIAG49YcXgTjatKVug==">window.staticDomain = "https://static.yoomoney.ru";</script><style>
+        @font-face {
+            font-family: 'Factor IO';
+            src: url(https://static.yoomoney.ru/files-front/fonts/factor-io-light.woff2) format('woff2');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+    
+        @font-face {
+            font-family: 'Factor IO';
+            src: url(https://static.yoomoney.ru/files-front/fonts/factor-io-regular.woff2) format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+    
+        @font-face {
+            font-family: 'Factor IO';
+            src: url(https://static.yoomoney.ru/files-front/fonts/factor-io-medium.woff2) format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+    
+        @font-face {
+            font-family: 'Factor IO';
+            src: url(https://static.yoomoney.ru/files-front/fonts/factor-io-bold.woff2) format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style><link rel="stylesheet" href="https://static.yoomoney.ru/makeupd/_/TgtjVG6OXAsGYeEkhYm67pqaz48.css"><meta name="msapplication-tap-highlight" content="no"><link rel="apple-touch-icon" sizes="180x180" href="https://static.yoomoney.ru/files-front/resources/head/wallet/apple-touch-icon.png"><link rel="icon" sizes="32x32" type="image/png" href="https://static.yoomoney.ru/files-front/resources/head/wallet/favicon-32x32.png"><link rel="icon" sizes="16x16" type="image/png" href="https://static.yoomoney.ru/files-front/resources/head/wallet/favicon-16x16.png"><link rel="manifest" href="/site.webmanifest"><link rel="mask-icon" color="#8b3ffd" href="https://static.yoomoney.ru/files-front/resources/head/wallet/safari-pinned-tab.svg"><meta name="msapplication-TileColor" content="#8b3ffd"><meta name="msapplication-config" content="https://static.yoomoney.ru/files-front/resources/head/wallet/browserconfig.xml"><meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="https://static.yoomoney.ru/makeupd/_/JWMYXnyKeJrosrQ5XqvPZ-HJPbo.css"><meta property="og:image" content="https://static.yoomoney.ru/files-front/social/og-yoomoney-1.0.0.png"><meta property="og:description" content="Платежный сервис: платежи и переводы, банковские карты и электронный кошелек"><meta property="og:title" content="ЮMoney"><meta content="ru" http-equiv="Content-language"><link rel="alternate" type="text/html" hreflang="en" href="https://yoomoney.ru/document/xakaton-agentizaciya-platejeie-s-mcp-yookassa?lang=en"><link rel="alternate" type="text/html" hreflang="ru" href="https://yoomoney.ru/document/xakaton-agentizaciya-platejeie-s-mcp-yookassa"><link rel="canonical" href="https://yoomoney.ru/document/xakaton-agentizaciya-platejeie-s-mcp-yookassa"></head><body class="b-page b-page_theme_normal b-page_pageId_doc b-page_has-sticky-footer_yes b-page_sticky-footer-padding_no b-page__body i-global ua i-bem" data-bem='{"b-page":{"userId":""},"i-global":{"lang":"ru","login":"","uid":0,"displayName":{"name":"","default_avatar":""},"accountKey":"","protocol":"https","avatarHost":"avatars.mds.yandex.net","spass-add":"https://yoomoney.ru/reg/","auth":0,"offer":false,"sauthType":"SECURE_PASSWORD","root-host":"https://yoomoney.ru","yametricsId":[152220,62147710,47149527,47149503,47097183],"platform":"desktop","retpath":"https://yoomoney.ru/document/xakaton-agentizaciya-platejeie-s-mcp-yookassa","myTargetAppId":"","doubleclickAppId":""},"ua":{}}'><style id="server-styles">body .yyJ5LoHN{display:inline-block;overflow:visible}body .yJctthBE{text-transform:none;white-space:nowrap;min-width:auto;color:var(--color-control-typo-action);font-family:var(--typography-font-family);cursor:pointer;box-sizing:border-box;background-color:#0000;border:none;outline:none;justify-content:center;align-items:center;-webkit-text-decoration:none;text-decoration:none;transition:background-color .25s cubic-bezier(.4,0,.2,1),box-shadow .25s cubic-bezier(.4,0,.2,1),border-color .25s cubic-bezier(.4,0,.2,1);display:inline-flex}body .yJctthBE.focused{outline:2px auto var(--color-control-bg-border-focus);outline-offset:2px}body .yJctthBE.small{height:var(--button-size-s-height);padding:var(--button-size-s-padding);border-radius:var(--button-size-s-border-radius);font-size:var(--button-size-s-font-size);line-height:var(--button-size-s-line-height);font-weight:var(--button-size-s-font-weight)}body .yJctthBE.medium{height:var(--button-size-m-height);padding:var(--button-size-m-padding);border-radius:var(--button-size-m-border-radius);font-size:var(--button-size-m-font-size);line-height:var(--button-size-m-line-height);font-weight:var(--button-size-m-font-weight)}body .yJctthBE.large{height:var(--button-size-l-height);padding:var(--button-size-l-padding);border-radius:var(--button-size-l-border-radius);font-size:var(--button-size-l-font-size);line-height:var(--button-size-l-line-height);font-weight:var(--button-size-l-font-weight)}body .yJctthBE.disabled{pointer-events:none}body .yJctthBE.contained{background-color:var(--color-control-bg-default)}@media (hover:hover){body .yJctthBE.contained:hover{background-color:var(--color-control-bg-default-hover)}}@media (hover:none){body .yJctthBE.contained:active{background-color:var(--color-control-bg-default-hover)}}body .yJctthBE.contained.disabled{color:var(--color-control-typo-disable);background-color:var(--color-control-bg-default-disable)}body .yJctthBE.contained.active{color:var(--color-control-typo-passive);background-color:var(--color-control-bg-check)}@media (hover:hover){body .yJctthBE.contained.active:hover{background-color:var(--color-control-bg-action-hover)}}@media (hover:none){body .yJctthBE.contained.active:active{background-color:var(--color-control-bg-action-hover)}}body .yJctthBE.contained.active.disabled{color:var(--color-control-typo-disable);background-color:var(--color-control-bg-default-disable)}body .yJctthBE.contained.master{color:var(--color-control-typo-vague);background-color:var(--color-control-bg-master)}@media (hover:hover){body .yJctthBE.contained.master:hover{background-color:var(--color-control-bg-master-hover)}}@media (hover:none){body .yJctthBE.contained.master:active{background-color:var(--color-control-bg-master-hover)}}body .yJctthBE.contained.error{color:var(--color-control-typo-passive);background-color:var(--color-control-bg-border-error)}@media (hover:hover){body .yJctthBE.contained.error:hover{background-color:var(--color-control-bg-border-error-hover)}}@media (hover:none){body .yJctthBE.contained.error:active{background-color:var(--color-control-bg-border-error-hover)}}body .yJctthBE.progress{cursor:initial;background-size:34px 34px;animation-name:sx2X7E1d;animation-duration:.5s;animation-timing-function:linear;animation-iteration-count:infinite}body .yJctthBE.progress.active{color:var(--color-control-typo-passive);background-color:var(--color-control-bg-progress);background-image:repeating-linear-gradient(45deg,var(--color-control-bg-progress),var(--color-control-bg-progress)4px,var(--color-control-bg-progress-process)4px,var(--color-control-bg-progress-process)8px)}body .yJctthBE.progress.active.disabled{color:var(--color-control-typo-passive)}body .yJctthBE.progress.master{color:var(--color-control-typo-vague);background-color:var(--color-control-bg-master-progress);background-image:repeating-linear-gradient(45deg,var(--color-control-bg-master-progress),var(--color-control-bg-master-progress)4px,var(--color-control-bg-master-progress-process)4px,var(--color-control-bg-master-progress-process)8px)}body .yJctthBE.progress.master.disabled{color:var(--color-control-typo-passive)}body .yJctthBE.outlined{border-color:var(--color-control-bg-border-pseudo);background-color:var(--color-control-bg-pseudo);border-style:solid;border-width:1px}@media (hover:hover){body .yJctthBE.outlined:hover{border-color:var(--color-control-bg-border-pseudo);background-color:var(--color-control-bg-pseudo-hover)}}@media (hover:none){body .yJctthBE.outlined:active{border-color:var(--color-control-bg-border-pseudo-hover);background-color:var(--color-control-bg-pseudo-hover)}}body .yJctthBE.outlined.focused{outline-offset:4px}body .yJctthBE.outlined.primary{color:var(--color-control-typo-primary)}body .yJctthBE.outlined.active{border-color:var(--color-control-bg-border-link-default);color:var(--color-control-typo-link)}@media (hover:hover){body .yJctthBE.outlined.active:hover{border-color:var(--color-control-bg-border-link-default-hover);background-color:var(--color-control-bg-link-default-hover)}}@media (hover:none){body .yJctthBE.outlined.active:active{border-color:var(--color-control-bg-border-link-default-hover);background-color:var(--color-control-bg-link-default-hover)}}body .yJctthBE.outlined.disabled{color:var(--color-control-typo-disable);border-color:var(--color-control-bg-border-blank-disable)}@media (hover:hover){body .yJctthBE.outlined.disabled:hover{color:var(--color-control-typo-disable);border-color:var(--color-control-bg-border-blank-disable);background-color:#0000}}@media (hover:none){body .yJctthBE.outlined.disabled:active{color:var(--color-control-typo-disable);border-color:var(--color-control-bg-border-blank-disable);background-color:#0000}}@media (hover:hover){body .yJctthBE.text:hover{background-color:unset}}@media (hover:none){body .yJctthBE.text:active{background-color:unset}}body .yJctthBE.text.primary{color:var(--color-control-typo-secondary)}body .yJctthBE.text.active{color:var(--color-control-typo-link)}body .yJctthBE.text.master{color:var(--color-control-typo-secondary)}body .yJctthBE.text.error{color:var(--color-typo-alert)}body .yJctthBE.text.disabled{opacity:.5}body .yJctthBE.link{color:var(--color-control-typo-link)}body .yJctthBE.fullWidth{width:100%}body .yJctthBE.iconOnly.small{padding:var(--button-size-s-icon-only-padding)}body .yJctthBE.iconOnly.medium{padding:var(--button-size-m-icon-only-padding)}body .yJctthBE.iconOnly.large{padding:var(--button-size-l-icon-only-padding)}body .Xfa7oFCa{justify-content:center;align-items:center;display:inline-flex}body .Xfa7oFCa.small{margin-right:var(--button-size-s-icon-margin)}body .Xfa7oFCa.medium{margin-right:var(--button-size-m-icon-margin)}body .Xfa7oFCa.large{margin-right:var(--button-size-l-icon-margin)}body .dt_lHGCK{justify-content:center;align-items:center;display:inline-flex}body .dt_lHGCK.small{margin-left:var(--button-size-s-icon-margin)}body .dt_lHGCK.medium{margin-left:var(--button-size-m-icon-margin)}body .dt_lHGCK.large{margin-left:var(--button-size-l-icon-margin)}@keyframes sx2X7E1d{0%{background-position:-12px 0}to{background-position:0 0}}body .VzI_KVHD{vertical-align:baseline;-webkit-user-select:auto;user-select:auto;text-align:left}body .Q0BFbFNj{border-radius:var(--radius-l);background-color:var(--color-bg-default);padding:var(--space-m)var(--space-l);position:relative}@media (width<=736px){body .Q0BFbFNj{padding:var(--space-m)}}body .Q0BFbFNj.VRkVJw8k{padding-right:calc(var(--space-m) + var(--button-size-m-height))!important}body .cCO65hG0{justify-content:center;align-items:center;display:flex}body .fJYbzKBk{align-items:flex-start;gap:var(--space-s);display:flex}body .kyrGJUrB{justify-content:space-between;align-items:center;gap:var(--space-s)var(--space-m);flex-wrap:wrap;flex:1 1 0;display:flex}@media (width<=736px){body .kyrGJUrB{flex-direction:column;align-items:flex-start}}body .wsF8xPAQ{margin:auto}body .FW_EJwYq{justify-content:start;gap:var(--space-s);align-items:center;margin-left:auto;display:flex}body .VgEhqyje{top:calc(var(--space-l) - (var(--button-size-m-height) - 16px)/2);right:var(--space-m);position:absolute}body .KbwiiG2S{justify-content:center;align-items:center;display:flex}body .xejahgT6 g{display:none}body .TZUt1H3m{background:var(--color-control-bg-blank);border-style:solid;border-width:var(--outlined-input-border-width);border-color:var(--color-control-bg-border-blank);box-sizing:border-box;align-items:center;display:flex;overflow:hidden}body .TZUt1H3m.hzwM31KG{min-height:var(--outlined-input-size-s-height)}body .TZUt1H3m.RA04Aq0e{min-height:var(--outlined-input-size-m-height)}body .TZUt1H3m.VKfF4lUe{min-height:var(--outlined-input-size-l-height)}body .TZUt1H3m.Y2O6ij40{height:auto}body .YLpjZsuf{--outlined-input-size-s-line-height:normal;--outlined-input-size-m-line-height:normal;--outlined-input-size-l-line-height:normal}body .p1Gfwisy{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}body .RKKLocGm{cursor:pointer;padding:var(--space-m);line-height:0;position:absolute;top:0;right:0}@keyframes fIRlzA55{0%{background-position:-12px 0}to{background-position:0 0}}body .dzBk_x3C{box-sizing:border-box;background-color:var(--color-bg-default);border-radius:var(--radius-xxl);width:460px;box-shadow:var(--shadow-content-default);padding:var(--space-xxxl)}body .PqLJwSyh{z-index:1;position:absolute;top:0;right:0}body .Wr6lWdy3{z-index:1;background-image:url(./media/tail.d5f334bd.svg);width:19px;height:8px;position:absolute;bottom:-8px;right:15px}body .qiccFBDV{position:relative}@media (width<=1023px){body .qiccFBDV{margin:0 calc(var(--space-l)*-1);overflow-y:hidden}}body .qNL3CaQp{text-align:justify;display:flex}@media (width<=1023px){body .qNL3CaQp{margin:0 0 calc(var(--space-xl)*-1);padding:0 var(--space-l)var(--space-xl);gap:var(--space-xs);scrollbar-width:none;overflow-x:scroll}body .qNL3CaQp:after{content:"";flex:0 0 20px}}body .BAeaEnTS{cursor:pointer;background:var(--color-control-bg-default);border:none;border-radius:50%;flex-shrink:0;justify-content:center;align-items:center;width:32px;height:32px;font-family:inherit;display:inline-flex}body .BAeaEnTS:hover,body .BAeaEnTS:focus{background:var(--color-control-bg-default-hover)}@media (width<=736px){body .BAeaEnTS{width:48px;height:48px}}body .Qarbun6x{width:24px;height:24px;fill:var(--color-bg-default);transition:fill .2s}body .vhVfvteV{width:var(--space-xxxxl);height:var(--space-xxxxl);cursor:pointer;border-radius:50%;flex-shrink:0;justify-content:center;align-items:center;transition:all .1s ease-in-out .1s;display:flex}body .HxIpRjK4{position:relative}body .p1QPwsuP{background:var(--color-typo-brand)}body .p1QPwsuP>svg{fill:var(--color-bg-default)}body .BZwLeMiY{background:var(--color-bg-default)}body .BZwLeMiY>svg{fill:var(--color-bg-tone)}body .BZwLeMiY:hover{background:#582cc20a}body .BZwLeMiY:hover>svg{fill:var(--color-typo-brand)}body .jtRV0c8O{background:var(--color-typo-brand)}body .jtRV0c8O>svg{fill:var(--color-bg-default)}body .jtRV0c8O:hover{background:#582cc20a}body .jtRV0c8O:hover>svg{fill:var(--color-typo-brand)}body .GLZlEW4X{z-index:1;width:10px;height:10px;color:var(--color-bg-default);background-color:var(--color-typo-alert);border-radius:100%;justify-content:center;align-items:center;padding:4px;transition:background-color .1s ease-in-out .1s;display:flex;position:absolute;top:-3px;right:-3px}body .lQ4LSYCB{z-index:var(--btn-z-index);border-radius:50%;align-items:center;transition:right .1s linear,bottom .1s linear,width .1s linear;display:flex;position:fixed}body .tlU2Ddr5{display:none}body .kbpdNsbT{background-color:var(--color-bg-default);border-radius:calc(var(--space-xxl) + var(--space-xxs)/2);justify-content:flex-end;align-items:center;display:flex}body .G6jn9eZL{right:calc(var(--space-xxl) - var(--space-xxs));bottom:calc(var(--space-xxl) - var(--space-xxs))}body .RlPEWogZ{bottom:calc(var(--space-xxl) - var(--space-xxs) + var(--navbar-height))}body .ubTQ2ptw{right:var(--space-xxl);bottom:var(--space-xxl)}@media (width<=736px){body .ubTQ2ptw{right:var(--space-l)}}@media (width>=737px){body .ubTQ2ptw{right:calc(var(--space-xxl) - var(--space-xxs))}body .ubTQ2ptw:hover{bottom:calc(var(--space-xxl) - var(--space-xxs))}}body .okUNoAW7{bottom:calc(var(--space-xxl) + var(--navbar-height))}@media (width>=737px){body .okUNoAW7:hover{bottom:calc(var(--space-xxl) - var(--space-xxs) + var(--navbar-height))}}body .V6ir6b7j{box-sizing:border-box;width:100%;max-height:calc(100% - var(--space-m));background-color:var(--color-control-bg-blank);border-radius:var(--radius-xl)var(--radius-xl)0 0;flex-direction:column;display:flex;position:relative;overflow:auto}body .V6ir6b7j:focus-visible{outline:none}body .bGYgbWD6{padding:0 0 var(--space-l)0;flex:1;margin:0;overflow-y:auto}body .sIcnGAf7{cursor:pointer;padding:var(--space-m);line-height:0;position:absolute;top:0;right:0}body .f9KXsPEq{padding-top:var(--space-m);padding-bottom:var(--space-m)}body .cjq2xTXH{padding:var(--space-xs)var(--space-m)var(--space-xs)var(--space-m);color:var(--color-control-typo-primary);align-items:center;display:flex}body .cjq2xTXH:hover{background-color:unset}body .AGGg2OS8{margin-left:var(--space-m)}body .zWuXD9eX{align-items:center;gap:var(--space-xs);cursor:pointer;font:inherit;background:0 0;border:0;padding:0;display:inline-flex}body .MM_GPK2H{margin-top:-8px}body .tyX90oKw{box-sizing:border-box;width:100%;padding:var(--space-m);max-width:calc(var(--container-max-width) + var(--space-m)*2);margin:0 auto}@media (width>=737px){body .tyX90oKw{padding:var(--space-xxl);max-width:calc(var(--container-max-width) + var(--space-xxl)*2)}}@media (width>=1024px){body .tyX90oKw{padding:var(--space-xxxxl);max-width:calc(var(--container-max-width) + var(--space-xxxxl)*2)}}body .yKAKGmxX{width:100%;-webkit-text-decoration:none;text-decoration:none}body .T9pJPGoG{object-fit:cover;margin-top:16px;margin-right:14px;padding-left:12px}body .qTOQMrcD{justify-content:space-between;width:192px;display:flex}@media (width<=736px){body .qTOQMrcD{width:100%}body .K8nefYH4{padding-top:var(--space-xxl);padding-bottom:var(--space-xxl)}}@media (width>=737px) and (width<=1439px){body .K8nefYH4{padding-top:var(--space-xxxxl);padding-bottom:var(--space-xxxxl)}}@media (width>=1440px){body .K8nefYH4{padding-top:var(--space-xxxxl);padding-bottom:var(--space-xxxxl)}}body .HqAoLACj{border-top:1px solid var(--color-bg-border);flex-wrap:wrap;justify-content:space-between;display:flex}@media (width<=736px){body .HqAoLACj{padding-top:var(--space-xs);border-top:none;flex-direction:column-reverse}}@media (width>=737px){body .HqAoLACj{padding-top:var(--space-xl);align-items:center}}body .CAh5iaeL{padding:var(--space-m)var(--space-m)var(--space-l)var(--space-l);border-radius:var(--radius-l);align-items:start;gap:var(--space-s);flex-wrap:nowrap;display:flex;position:relative}body .CAh5iaeL.hMqMV3mn{border:1px solid var(--color-bg-border);background-color:#0000}body .CAh5iaeL.KlMb78aY{background-color:var(--color-bg-default)}body .CAh5iaeL.xIVN12Cu{padding-right:var(--space-xxxxl)}@media (width<=736px){body .CAh5iaeL{padding-right:var(--space-xxxxl)}}body .fNcwJzvQ{justify-content:center;align-items:center;display:flex}body .WUSshuBQ{width:32px;height:32px;top:var(--space-xs);right:var(--space-xs);position:absolute}body .fboXuSln{justify-content:start;gap:var(--space-m);margin-top:var(--space-m);flex-flow:wrap;align-items:center;display:flex}@media (width<=736px){body .fboXuSln{flex-direction:column}}body .YeQbO8Xl{color:#fff;width:100%;font-size:15px;font-weight:300;line-height:21px;position:fixed;bottom:16px}body .LJ4eTFl4{box-sizing:border-box;background-color:#212121;border:1px solid #00000014;border-radius:8px;margin:0 auto;padding:16px 36px 16px 16px;position:relative;box-shadow:0 8px 20px #00000014,0 12px 24px #00000014}body .Nw3L4Sy6{position:absolute;top:16px;right:16px}body .WCISo3RE{--color-control-bg-check:#21a038;--color-control-bg-action-hover:#1a802d;transition:background-color .22s}body .RusNqqp6{--esia-color:#0d4cd3;--color-control-bg-check:#fff;--color-control-bg-action-hover:#fff;--color-control-typo-passive:var(--esia-color);border:1px solid var(--esia-color)!important}body .rvzZgFK6{display:flex}body .rvzZgFK6 svg{height:var(--logo-height)}body .w_56h_Rr svg{fill:var(--logo-color)}body .zzgZBz6p{line-height:0}body .QH1G165J{margin-right:var(--space-m)}body .QH1G165J:last-child{margin-right:0}body .qB4nZ7Um{word-break:break-word;padding:var(--space-xs)var(--space-m);align-items:center;font-weight:500;display:flex;position:relative}body .ReVrIhiE{background-color:var(--color-bg-ghost);border-radius:var(--radius-xxl)var(--radius-xxl)}body .ReVrIhiE:hover{opacity:1;color:var(--color-link-hover)}body .YDkgCWT5{box-sizing:border-box;background-color:var(--color-bg-default);box-shadow:var(--shadow-content-default);padding-top:var(--space-xs);padding-bottom:var(--space-xs);flex-flow:row;justify-content:space-around;align-items:center;line-height:0;transition:height .2s ease-in-out;display:flex;position:fixed;bottom:0;left:0;right:0}body .hHCjPFxX{text-align:center}body .r6wLUeeu{padding-bottom:var(--space-xxl)}body .Ler_KU75{white-space:nowrap}@media (width<=1023px){body .Ler_KU75{margin-right:var(--space-s);order:1}body .pqTESaOD{display:none}}body .WigrPnIx{font-family:var(--typography-font-family);-webkit-user-select:none;user-select:none;z-index:1;background:0 0;border:none;border-radius:50%;flex-shrink:0;justify-content:center;align-items:center;padding:0;font-weight:700;line-height:1;display:flex;position:relative;overflow:hidden}body .PiiKz5lU{z-index:-1;width:100%;height:100%;position:absolute;top:0;left:0}body .N8EKCafn{text-align:center;object-fit:cover;color:#0000;width:100%;height:100%;display:block}body .kVHDWFam{color:var(--color-control-bg-passive)}body .Zgobucgt{background:var(--color-bg-tone);opacity:0;will-change:opacity;justify-content:center;align-items:center;width:100%;height:100%;transition:opacity .195s cubic-bezier(.4,0,.2,1);display:flex;position:absolute;top:0;left:0}body .Zgobucgt:hover{opacity:1}body .Aywq2fZU{border-radius:50%;line-height:0;display:inline-block;overflow:hidden}body .nNaxUmZu{cursor:pointer!important}body .Xq_OGp62{padding-top:var(--space-l);padding-bottom:var(--space-l);justify-content:space-between;align-items:center;display:flex}@media (width<=1023px){body .BGBmZAvY{flex-direction:row-reverse}}body .dWHmF65b{background-color:var(--color-bg-default)}body .aqH96MYm{box-sizing:border-box;background-position:50%;background-repeat:no-repeat;background-size:contain;display:flex;position:relative}body .aqH96MYm:before{content:"";background:linear-gradient(#f6f5f300,#f6f5f3);width:100%;height:40px;position:absolute;bottom:0}@media (width>=737px){body .aqH96MYm:before{content:"";display:none}}body .FRIaV8ss{z-index:1;cursor:pointer;position:absolute;top:20px;right:20px}body .ZqFeifqP{height:100%}body .l2qGifO_{width:100%}body .cVIPj0jy{width:auto}body .ETnHWjoF{margin-top:var(--space-xs);background:#f6f5f3}body .zJtgzNKw{display:block}body .xgaO8MP8{display:none}body .fiSueV2e{box-shadow:var(--shadow-cloud-default);background-color:var(--color-bg-default);position:relative}body .T1fdrNE_{cursor:pointer;justify-content:space-between;align-items:center;width:100%;height:80px;-webkit-text-decoration:none;text-decoration:none;display:flex}body .YmtD0eKQ{top:var(--space-m);right:var(--space-s);position:absolute!important}body .YmtD0eKQ:before{content:"";width:48px;height:80px;position:absolute;top:-16px;right:-12px}body .ZRi6Aj4S{top:var(--space-xxl);right:var(--space-m);position:absolute!important}body .ZRi6Aj4S:before{content:"";width:48px;height:80px;position:absolute;top:-32px;right:-16px}body .X32iQPTk{white-space:nowrap}body .ZuTkeM8y{background:#f6f5f3;border:0 solid #e5e5e5;border-bottom-width:1px;justify-content:space-between;align-items:center;padding:10px;display:flex}body .hNXNXcYJ{margin-right:var(--space-s);opacity:.3;cursor:pointer;border:0;outline:none;padding:0;display:block;position:relative}body .hNXNXcYJ:before{content:"";position:absolute;inset:-20px -28px -20px -10px}body .hpV1lkmg{width:var(--space-xxxl);height:var(--space-xxxl);margin-right:var(--space-s);display:block}body .jHOPFksA{flex:2;padding-right:10px}body .go66OMYj{height:unset;box-sizing:border-box;text-align:center;background:#fff;flex-direction:column;justify-content:center;align-items:center;display:flex;position:relative;overflow:hidden}body .RYMSIr7g{box-sizing:border-box;margin-top:var(--space-xxl);border-radius:var(--radius-xxl);background-position:50%;background-repeat:no-repeat;background-size:cover;width:100%;height:240px}body .Qg8iWKdW{box-sizing:border-box;cursor:pointer;font-size:var(--size-typo-m);line-height:var(--line-height-typo-m);touch-action:manipulation;-webkit-user-select:none;user-select:none;color:var(--color-link);width:auto;margin:var(--space-m)0 var(--space-xxxl);background:0 0;border:none;transition:transform .15s linear;display:block}body .Y_NzwfIX{width:100%;height:var(--space-xxxl)}body .fRxWild9{padding:var(--space-s)0 var(--space-s)var(--space-m);line-height:0}body .e6X4kPNc{justify-content:center;display:flex}body .m5xLXXqG{justify-content:end;align-self:stretch;align-items:center;gap:var(--space-xs);padding:var(--space-s)var(--space-m)var(--space-s)0;flex:0 auto;display:flex}body .m5xLXXqG .MuiListItemText-root{text-align:right}body .m5xLXXqG:has(.MuiListItemButton-root){padding:0}body .m5xLXXqG .MuiListItemButton-root{padding:var(--space-s)var(--space-m);justify-content:end;align-items:center;gap:var(--space-xs);display:flex}body .H5i1oCVj{flex-direction:column;justify-content:flex-start;align-items:center;display:flex;position:fixed;inset:0}@media (width<=1023px){body .H5i1oCVj{background-color:var(--color-bg-default)}}@media (width>=1024px){body .H5i1oCVj{background-color:var(--color-bg-tone)}}body .EgPmqLt5{width:100%;padding:var(--space-m);box-sizing:border-box;flex-direction:column;display:flex;overflow:hidden}@media (width>=1024px){body .EgPmqLt5{max-width:640px}}body .Ug0MzxKT{margin-top:var(--space-xxl)}body .Ug0MzxKT:first-of-type{margin-top:0}body .gNv5a1aq{background-color:var(--color-bg-default);overflow-y:auto}@media (width<=1023px){body .gNv5a1aq{margin-top:var(--space-xl)}}@media (width>=1024px){body .gNv5a1aq{padding:var(--space-m);margin-top:var(--space-m);border-radius:var(--radius-xxl)}}</style><div id="header"><div class="theme-local-82275542-client theme-local-82275542-server"><style id="theme-local-82275542-server">
+.theme-local-82275542-client, .theme-local-82275542-server {
+	
+	--color-bg-page: rgb(245, 245, 250);
+	--color-bg-brand: #702ff4;
+	--color-bg-selection: rgb(244, 244, 251);
+	--color-bg-hover: rgba(2, 2, 34, 0.04);
+	--color-bg-border: rgba(2, 2, 34, 0.1);
+	--color-bg-stripe: rgba(2, 2, 34, 0.04);
+	--color-bg-ghost: rgb(240, 240, 250);
+	--color-bg-default: #fff;
+	--color-bg-tone: rgba(2, 2, 34, 0.5);
+	--color-bg-soft: rgba(255, 255, 255, 0.9);
+	--color-bg-success: #389475;
+	--color-bg-alert: #cf3f3f;
+	--color-bg-warning: #e58600;
+	--color-bg-normal: #6c749d;
+	--color-bg-link: rgba(112, 47, 244, 0.1);
+	--color-typo-brand: #702ff4;
+	--color-typo-primary: #020222;
+	--color-typo-secondary: rgba(2, 2, 34, 0.7);
+	--color-typo-ghost: rgba(2, 2, 34, 0.5);
+	--color-typo-success: #389475;
+	--color-typo-warning: #e58600;
+	--color-typo-alert: #cf3f3f;
+	--color-typo-normal: #6c749d;
+	--color-link: #702ff4;
+	--color-link-external: #702ff4;
+	--color-link-minor: rgb(116, 116, 134);
+	--color-link-hover: rgba(112, 47, 244, 0.8);
+	--color-shadow-layer-1: rgba(2, 2, 34, 0.04);
+	--color-shadow-layer-2: rgba(2, 2, 34, 0.06);
+	--color-shadow-layer-3: rgba(2, 2, 34, 0.08);
+	--color-control-bg-default: rgb(232, 232, 243);
+	--color-control-bg-default-hover: rgb(222, 222, 237);
+	--color-control-bg-default-press: rgb(228, 228, 241);
+	--color-control-bg-default-disable: rgb(235, 235, 244);
+	--color-control-bg-border-default: rgba(2, 2, 34, 0.1);
+	--color-control-bg-border-default-hover: rgba(2, 2, 34, 0.15);
+	--color-control-bg-border-default-press: rgba(2, 2, 34, 0.1);
+	--color-control-bg-border-default-disable: rgba(2, 2, 34, 0.15);
+	--color-control-bg-border-error: #cf3f3f;
+	--color-control-bg-border-error-hover: rgb(188, 47, 47);
+	--color-control-bg-blank: rgb(255, 255, 255);
+	--color-control-bg-blank-hover: rgb(255, 255, 255);
+	--color-control-bg-blank-disable: rgb(235, 235, 244);
+	--color-control-bg-border-blank: rgb(228, 228, 241);
+	--color-control-bg-border-blank-hover: rgb(212, 212, 232);
+	--color-control-bg-border-blank-disable: rgb(228, 228, 241);
+	--color-control-bg-heavy: rgb(112, 47, 244);
+	--color-control-bg-heavy-hover: rgb(112, 47, 244);
+	--color-control-bg-heavy-press: rgb(112, 47, 244);
+	--color-control-bg-border-heavy: rgb(112, 47, 244);
+	--color-control-bg-border-heavy-hover: rgb(112, 47, 244);
+	--color-control-bg-border-heavy-press: rgb(112, 47, 244);
+	--color-control-bg-pseudo: rgb(255, 255, 255);
+	--color-control-bg-pseudo-hover: rgb(235, 235, 244);
+	--color-control-bg-border-pseudo: rgb(189, 189, 219);
+	--color-control-bg-border-pseudo-hover: rgb(189, 189, 219);
+	--color-control-bg-action: #702ff4;
+	--color-control-bg-action-hover: rgb(84, 12, 228);
+	--color-control-bg-action-press: rgb(89, 13, 242);
+	--color-control-bg-master: #020222;
+	--color-control-bg-master-hover: rgb(51, 51, 77);
+	--color-control-bg-master-press: rgb(51, 51, 77);
+	--color-control-bg-passive: #fff;
+	--color-control-bg-progress: #702ff4;
+	--color-control-bg-progress-process: rgb(136, 81, 246);
+	--color-control-bg-master-progress: #020222;
+	--color-control-bg-master-progress-process: rgb(51, 51, 77);
+	--color-control-bg-check: rgb(112, 47, 244);
+	--color-control-bg-check-press: rgb(93, 18, 243);
+	--color-control-bg-check-hover: rgb(99, 27, 243);
+	--color-control-bg-check-disable: rgb(231, 231, 254);
+	--color-control-bg-border-check: rgb(59, 8, 160);
+	--color-control-bg-border-check-press: rgb(9, 9, 159);
+	--color-control-bg-border-check-hover: rgb(9, 9, 159);
+	--color-control-bg-faint: #fff;
+	--color-control-bg-faint-disable: rgb(205, 205, 228);
+	--color-control-bg-focus: rgb(9, 9, 159);
+	--color-control-bg-border-focus: #702ff4;
+	--color-control-bg-border-prism: #702ff4;
+	--color-control-bg-shade: rgb(11, 11, 193);
+	--color-control-bg-link-default: #702ff4;
+	--color-control-bg-link-default-hover: rgb(245, 240, 254);
+	--color-control-bg-border-link-default: #702ff4;
+	--color-control-bg-border-link-default-hover: rgb(255, 255, 255);
+	--color-control-typo-primary: #020222;
+	--color-control-typo-secondary: rgba(2, 2, 34, 0.7);
+	--color-control-typo-vague: #fff;
+	--color-control-typo-ghost: rgba(2, 2, 34, 0.5);
+	--color-control-typo-passive: rgb(255, 255, 255);
+	--color-control-typo-faint: rgb(255, 255, 255);
+	--color-control-typo-disable: rgba(2, 2, 34, 0.4);
+	--color-control-typo-link: #702ff4;
+	--color-control-typo-error: #cf3f3f;
+	--color-control-typo-action: #702ff4;
+
+	
+	--radius-xs: 2px;
+	--radius-s: 4px;
+	--radius-m: 8px;
+	--radius-l: 12px;
+	--radius-xl: 16px;
+	--radius-xxl: 20px;
+	--radius-xxxl: 24px;
+	--radius-xxxxl: 32px;
+	--radius-xxxxxl: 40px;
+
+	
+	--gap: var(--space-m);
+	--col-gap-third: calc(var(--gap) * 0.33);
+	--col-gap-half: calc(var(--gap) * 0.5);
+	--col-gap-two-thirds: calc(var(--gap) * 0.66);
+	--col-gap-full: var(--gap);
+	--col-gap-2x: calc(var(--gap) * 2);
+	--col-gap-3x: calc(var(--gap) * 3);
+	@media screen and (min-width: 737px) {
+		--gap: var(--space-xxl);
+	}
+	@media screen and (min-width: 1024px) {
+		--gap: var(--space-xxxl);
+	}
+	@media screen and (min-width: 1280px) {
+		--gap: var(--space-xxxxl);
+	}
+
+	
+	--shadow-content-default:
+		0 0 2px 0 rgb(0 8 50 / 4%),
+		0 2px 4px 0 rgb(0 8 50 / 4%),
+		0 3px 12px 1px rgb(0 8 50 / 8%);
+	--shadow-content-raise:
+		0 0 8px -4px rgb(0 8 50 / 4%),
+		0 4px 12px -2px rgb(0 8 50 / 4%),
+		0 12px 24px 0 rgb(0 8 50 / 8%);
+	--shadow-cloud-default:
+		0 4px 20px 1px rgb(0 8 50 / 4%),
+		0 8px 24px 2px rgb(0 8 50 / 8%);
+	--shadow-cloud-raise:
+		0 12px 26px -2px rgb(0 8 50 / 4%),
+		0 16px 40px -4px rgb(0 8 50 / 8%);
+	--shadow-modal-default: 0 0 12px 0 rgb(0 8 50 / 16%);
+
+	
+	--size-typo-xxs: 9px;
+	--size-typo-xs: 11px;
+	--size-typo-s: 13px;
+	--size-typo-m: 15px;
+	--size-typo-l: 18px;
+	--size-typo-xl: 20px;
+	--size-typo-xxl: 24px;
+	--size-typo-xxxl: 32px;
+	--size-typo-xxxxl: 40px;
+	--size-typo-xxxxxl: 56px;
+	--size-typo-code-s: 13px;
+	--size-typo-code-m: 15px;
+	--line-height-typo-xxs: 13px;
+	--line-height-typo-xs: 15px;
+	--line-height-typo-s: 18px;
+	--line-height-typo-m: 21px;
+	--line-height-typo-l: 24px;
+	--line-height-typo-xl: 26px;
+	--line-height-typo-xxl: 30px;
+	--line-height-typo-xxxl: 38px;
+	--line-height-typo-xxxxl: 48px;
+	--line-height-typo-xxxxxl: 64px;
+	--line-height-typo-code-s: 20px;
+	--line-height-typo-code-m: 24px;
+	@media all and (max-width: 1023px) {
+		--size-typo-xs: 11px;
+		--size-typo-s: 13px;
+		--size-typo-m: 15px;
+		--size-typo-l: 16px;
+		--size-typo-xl: 18px;
+		--size-typo-xxl: 20px;
+		--size-typo-xxxl: 24px;
+		--size-typo-xxxxl: 32px;
+		--size-typo-xxxxxl: 48px;
+		--size-typo-code-s: 13px;
+		--size-typo-code-m: 15px;
+		--line-height-typo-xs: 15px;
+		--line-height-typo-s: 18px;
+		--line-height-typo-m: 21px;
+		--line-height-typo-l: 22px;
+		--line-height-typo-xl: 24px;
+		--line-height-typo-xxl: 26px;
+		--line-height-typo-xxxl: 30px;
+		--line-height-typo-xxxxl: 38px;
+		--line-height-typo-xxxxxl: 56px;
+		--line-height-typo-code-s: 20px;
+		--line-height-typo-code-m: 24px;
+	}
+
+	
+	--space-xxxs: 2px;
+	--space-xxs: 4px;
+	--space-xs: 8px;
+	--space-s: 12px;
+	--space-m: 16px;
+	--space-l: 20px;
+	--space-xl: 24px;
+	--space-xxl: 32px;
+	--space-xxxl: 40px;
+	--space-xxxxl: 48px;
+	--space-xxxxxl: 72px;
+	--space-xxxxxxl: 96px;
+
+	
+	
+	--accordion-details-size-padding: 8px 20px 16px;
+	--accordion-summary-size-padding: 16px 20px;
+	--accordion-summary-center-icon-margin: 8px;
+
+	
+	--attach-resetIcon-width: 14px;
+	--attach-resetIcon-height: 14px;
+	--attach-fileFormat-spaceRight: 5px;
+	--attach-resetIcon-spaceLeft: 5px;
+	--attach-size-s-holder-spaceLeft: 6px;
+	--attach-size-m-holder-spaceLeft: 8px;
+	--attach-size-l-holder-spaceLeft: 10px;
+	--attach-reset-icon-width: 14px;
+	--attach-reset-icon-height: 14px;
+	--attach-reset-icon-margin-left: 5px;
+	--attach-file-format-margin-right: 5px;
+	--attach-size-s-holder-margin-left: 6px;
+	--attach-size-s-label-font-size: 13px;
+	--attach-size-s-label-line-height: 18px;
+	--attach-size-s-label-font-weight: 400;
+	--attach-size-m-holder-margin-left: 8px;
+	--attach-size-m-label-font-size: 16px;
+	--attach-size-m-label-line-height: 22px;
+	--attach-size-m-label-font-weight: 400;
+	--attach-size-l-holder-margin-left: 10px;
+	--attach-size-l-label-font-size: 18px;
+	--attach-size-l-label-line-height: 25px;
+	--attach-size-l-label-font-weight: 400;
+
+	
+	--autocomplete-indicator-size: 16px;
+	--autocomplete-indicators-gap: 8px;
+	--autocomplete-indicators-padding: 8px;
+	--autocomplete-chips-margin: 4px;
+	--autocomplete-adornment-size: 16px;
+	--autocomplete-adornment-indent-right: 8px;
+	--autocomplete-vertical-padding-size-s: 6px;
+	--autocomplete-vertical-padding-size-m: 7px;
+	--autocomplete-vertical-padding-size-l: 8px;
+	--autocomplete-horizontal-padding-size-s: 11px;
+	--autocomplete-horizontal-padding-size-m: 13px;
+	--autocomplete-horizontal-padding-size-l: 18px;
+	--autocomplete-horizontal-width-adornment-padding-size-s: 8px;
+	--autocomplete-horizontal-width-adornment-padding-size-m: 10px;
+	--autocomplete-horizontal-width-adornment-padding-size-l: 13px;
+	--autocomplete-mobile-option-padding-vertical: 8px;
+	--autocomplete-mobile-textfield-margin-bottom: 8px;
+	--autocomplete-mobile-skeleton-margin-bottom: 12px;
+
+	
+	--avatar-size-xs-size: 32px;
+	--avatar-size-s-size: 40px;
+	--avatar-size-m-size: 60px;
+	--avatar-size-l-size: 80px;
+	--avatar-size-xl-size: 120px;
+	--avatar-size-xs-font-size: 15px;
+	--avatar-size-s-font-size: 18px;
+	--avatar-size-m-font-size: 24px;
+	--avatar-size-l-font-size: 32px;
+	--avatar-size-xl-font-size: 40px;
+
+	
+	--badge-height-standard: 20px;
+	--badge-height-dot: 8px;
+	--badge-border-radius-standard: 10px;
+	--badge-border-radius-dot: 4px;
+	--badge-padding-standard: 0 6px;
+	--badge-padding-dot: 0;
+	--badge-font-size: 12px;
+
+	
+	--button-box-border-width: 2px;
+	--button-box-border-radius: 12px;
+	--button-size-s-indentAll: 0 13px;
+	--button-size-m-indentAll: 0 16px;
+	--button-size-l-indentAll: 0 18px;
+	--button-size-s-height: 36px;
+	--button-size-s-padding: 0 13px;
+	--button-size-s-icon-only-padding: 10px;
+	--button-size-s-icon-margin: 5px;
+	--button-size-s-font-size: 13px;
+	--button-size-s-line-height: 36px;
+	--button-size-s-font-weight: 500;
+	--button-size-s-border-radius: 12px;
+	--button-size-m-height: 42px;
+	--button-size-m-padding: 0 16px;
+	--button-size-m-icon-only-padding: 13px;
+	--button-size-m-icon-margin: 6px;
+	--button-size-m-font-size: 16px;
+	--button-size-m-line-height: 42px;
+	--button-size-m-font-weight: 500;
+	--button-size-m-border-radius: 12px;
+	--button-size-l-height: 48px;
+	--button-size-l-padding: 0 18px;
+	--button-size-l-icon-only-padding: 16px;
+	--button-size-l-icon-margin: 8px;
+	--button-size-l-font-size: 18px;
+	--button-size-l-line-height: 48px;
+	--button-size-l-font-weight: 500;
+	--button-size-l-border-radius: 12px;
+
+	
+	--checkbox-size-s-size: 16px;
+	--checkbox-size-m-size: 18px;
+	--checkbox-size-l-size: 20px;
+	--checkbox-border-width: 3px;
+	--checkbox-label-space-size-s: 5px;
+	--checkbox-label-space-size-m: 6px;
+	--checkbox-label-space-size-l: 7px;
+	--checkbox-label-size-s-min-height: 32px;
+	--checkbox-label-size-m-min-height: 36px;
+	--checkbox-label-size-l-min-height: 42px;
+	--checkbox-label-size-s-font-size: 13px;
+	--checkbox-label-size-s-line-height: 18px;
+	--checkbox-label-size-s-font-weight: 400;
+	--checkbox-label-size-m-font-size: 16px;
+	--checkbox-label-size-m-line-height: 22px;
+	--checkbox-label-size-m-font-weight: 400;
+	--checkbox-label-size-l-font-size: 18px;
+	--checkbox-label-size-l-line-height: 25px;
+	--checkbox-label-size-l-font-weight: 400;
+
+	
+	--checkbox-group-size-s-label-font-size: 13px;
+	--checkbox-group-size-s-label-line-height: 18px;
+	--checkbox-group-size-s-label-margin: 8px;
+	--checkbox-group-size-s-helper-font-size: 13px;
+	--checkbox-group-size-s-helper-line-height: 16px;
+	--checkbox-group-size-s-helper-margin: 8px;
+	--checkbox-group-size-m-label-font-size: 15px;
+	--checkbox-group-size-m-label-line-height: 21px;
+	--checkbox-group-size-m-label-margin: 8px;
+	--checkbox-group-size-m-helper-font-size: 15px;
+	--checkbox-group-size-m-helper-line-height: 21px;
+	--checkbox-group-size-m-helper-margin: 8px;
+	--checkbox-group-size-l-label-font-size: 18px;
+	--checkbox-group-size-l-label-line-height: 24px;
+	--checkbox-group-size-l-label-margin: 8px;
+	--checkbox-group-size-l-helper-font-size: 18px;
+	--checkbox-group-size-l-helper-line-height: 24px;
+	--checkbox-group-size-l-helper-margin: 8px;
+
+	
+	--control-size-xs-height: 28px;
+	--chip-size-xs-height: 28px;
+	--chip-size-xs-padding: 0 11px;
+	--chip-size-xs-font-size: 11px;
+	--chip-size-xs-line-height: 28px;
+	--chip-size-xs-font-weight: 500;
+	--chip-size-xs-border-radius: 100px;
+	--chip-size-xs-with-icon-padding: 8px;
+	--chip-size-xs-deletable-padding: 6px;
+	--chip-size-xs-icon-margin: 4px;
+	--chip-size-xs-delete-icon-margin: 4px;
+	--chip-size-s-height: 32px;
+	--chip-size-s-padding: 0 13px;
+	--chip-size-s-font-size: 13px;
+	--chip-size-s-line-height: 32px;
+	--chip-size-s-font-weight: 500;
+	--chip-size-s-border-radius: 100px;
+	--chip-size-s-with-icon-padding: 10px;
+	--chip-size-s-deletable-padding: 8px;
+	--chip-size-s-icon-margin: 5px;
+	--chip-size-s-delete-icon-margin: 5px;
+	--chip-size-m-height: 36px;
+	--chip-size-m-padding: 0 15px;
+	--chip-size-m-font-size: 16px;
+	--chip-size-m-line-height: 36px;
+	--chip-size-m-font-weight: 500;
+	--chip-size-m-border-radius: 100px;
+	--chip-size-m-with-icon-padding: 12px;
+	--chip-size-m-deletable-padding: 10px;
+	--chip-size-m-icon-margin: 6px;
+	--chip-size-m-delete-icon-margin: 6px;
+
+	
+	--circular-progress-size-xs: 14px;
+	--circular-progress-size-s: 26px;
+	--circular-progress-size-m: 30px;
+	--circular-progress-size-l: 36px;
+	--circular-progress-size-xs-size: 14px;
+	--circular-progress-size-s-size: 26px;
+	--circular-progress-size-m-size: 30px;
+	--circular-progress-size-l-size: 36px;
+
+	
+	--common-card-padding: 24px;
+	--common-card-border-radius: 16px;
+	--common-card-opacity-disabled: 0.4;
+	--common-card-border-width: 2px;
+	--common-card-outline-width: 2px;
+	--common-card-outline-width-hover: 3px;
+	--common-card-outline-width-checked: 3px;
+	--common-card-outline-color-transition: outline-color 0.2 linear;
+
+	
+	--disclosure-details-size-s-padding: 0 0 12px;
+	--disclosure-details-size-m-padding: 4px 0 16px;
+	--disclosure-details-size-l-padding: 4px 0 20px;
+	--disclosure-title-size-s-font-size: 13px;
+	--disclosure-title-size-s-line-height: 18px;
+	--disclosure-title-size-m-font-size: 15px;
+	--disclosure-title-size-m-line-height: 21px;
+	--disclosure-title-size-l-font-size: 18px;
+	--disclosure-title-size-l-line-height: 25px;
+	--disclosure-arrow-color: var(--color-control-typo-secondary);
+	--disclosure-divider-border-width: 1px;
+	--disclosure-divider-color: var(--color-control-bg-border-blank);
+
+	
+	--divider-border-width: thin;
+
+	
+	--form-control-margin-top-normal: 20px;
+	--form-control-margin-bottom-normal: 16px;
+	--form-control-margin-top-dense: 16px;
+	--form-control-margin-bottom-dense: 12px;
+	--form-control-margin-top-sparse: 24px;
+	--form-control-margin-bottom-sparse: 20px;
+	--form-control-size-s-font-size: 13px;
+	--form-control-size-s-line-height: 18px;
+	--form-control-size-m-font-size: 16px;
+	--form-control-size-m-line-height: 22px;
+	--form-control-size-l-font-size: 18px;
+	--form-control-size-l-line-height: 25px;
+
+	
+	--form-control-helper-text-margin-top: 8px;
+	--form-control-helper-text-size-s-font-size: 13px;
+	--form-control-helper-text-size-s-line-height: 18px;
+	--form-control-helper-text-size-s-font-weight: 400;
+	--form-control-helper-text-size-m-font-size: 16px;
+	--form-control-helper-text-size-m-line-height: 22px;
+	--form-control-helper-text-size-m-font-weight: 400;
+	--form-control-helper-text-size-l-font-size: 18px;
+	--form-control-helper-text-size-l-line-height: 25px;
+	--form-control-helper-text-size-l-font-weight: 20px;
+	--form-control-helper-text-size-s-margin-right-contained: 11px;
+	--form-control-helper-text-size-m-margin-right-contained: 13px;
+	--form-control-helper-text-size-l-margin-right-contained: 15px;
+
+	
+	--input-border-radius: 12px;
+	--input-border-width: 3px;
+	--input-size-s-height: 36px;
+	--input-size-s-line-height: 36px;
+	--input-size-s-padding: 0 12px;
+	--input-size-m-height: 42px;
+	--input-size-m-line-height: 42px;
+	--input-size-m-padding: 0 14px;
+	--input-size-l-height: 48px;
+	--input-size-l-line-height: 48px;
+	--input-size-l-padding: 0 18px;
+	--input-end-icon-s-padding: 10px;
+	--input-end-icon-m-padding: 13px;
+	--input-end-icon-l-padding: 16px;
+	--input-helper-text-margin-top: 8px;
+	--input-helper-text-size-s-margin-right: 11px;
+	--input-helper-text-size-m-margin-right: 13px;
+	--input-helper-text-size-l-margin-right: 15px;
+
+	
+	--linear-progress-height: 8px;
+	--linear-progress-border-radius: 4px;
+
+	
+	--menu-size-m-font-size: 15px;
+	--menu-size-m-line-height: 21px;
+	--menu-border-radius: 8px;
+	--menu-size-m-padding-top: 8px;
+	--menu-size-m-padding-bottom: 8px;
+	--menu-size-s-padding-top: 8px;
+	--menu-size-s-padding-bottom: 8px;
+	--menu-size-l-padding-top: 8px;
+	--menu-size-l-padding-bottom: 8px;
+	--menu-divider-size-s-margin-top: 4px;
+	--menu-divider-size-s-margin-bottom: 4px;
+	--menu-divider-size-m-margin-top: 4px;
+	--menu-divider-size-m-margin-bottom: 4px;
+	--menu-divider-size-l-margin-top: 4px;
+	--menu-divider-size-l-margin-bottom: 4px;
+
+	
+	--menu-item-size-s-height: 32px;
+	--menu-item-size-m-height: 36px;
+	--menu-item-size-l-height: 42px;
+	--menu-item-size-s-padding: 8px 16px;
+	--menu-item-size-m-padding: 8px 16px;
+	--menu-item-size-l-padding: 8px 16px;
+	--menu-item-size-s-font-size: 13px;
+	--menu-item-size-m-font-size: 15px;
+	--menu-item-size-l-font-size: 16px;
+	--menu-item-size-s-line-height: 18px;
+	--menu-item-size-m-line-height: 21px;
+	--menu-item-size-l-line-height: 22px;
+	--menu-item-size-s-font-weight: 400;
+	--menu-item-size-m-font-weight: 400;
+	--menu-item-size-l-font-weight: 400;
+	--menu-item-divider-width: 1px;
+	--menu-item-divider-margin-bottom: 5px;
+	--menu-item-divider-padding-bottom: 5px;
+	--menu-item-divider-size-s-margin-bottom: 4px;
+	--menu-item-divider-size-s-padding-bottom: 4px;
+	--menu-item-size-s-start-icon-margin-right: 16px;
+	--menu-item-size-s-end-icon-margin-left: 16px;
+	--menu-item-size-m-start-icon-margin-right: 16px;
+	--menu-item-size-m-end-icon-margin-left: 16px;
+	--menu-item-size-l-start-icon-margin-right: 16px;
+	--menu-item-size-l-end-icon-margin-left: 16px;
+	--menu-item-title-padding-top: 4px;
+	--menu-item-title-padding-bottom: 4px;
+	--menu-item-title-size-s-height: 23px;
+	--menu-item-title-size-m-height: 26px;
+	--menu-item-title-size-l-height: 29px;
+
+	
+	--messagebox-content-spaceAll: 24px;
+	--messagebox-size-s-content-spaceAll: 20px;
+	--messagebox-size-m-content-spaceAll: 24px;
+	--messagebox-size-l-content-spaceAll: 24px;
+	--messagebox-size-border-radius: 12px;
+	--messagebox-view-default-shadow: 0 6px 20px -4px rgb(0 0 0 / 70%);
+	--messagebox-tail-width: 20px;
+	--messagebox-tail-height: 8px;
+	--messagebox-close-width: 16px;
+	--messagebox-close-height: 16px;
+	--messagebox-close-icon-right: 8px;
+	--messagebox-close-icon-top: 8px;
+	--messagebox-boxshadow: 0 6px 20px -4px rgb(0 0 0 / 70%);
+	--messagebox-border-radius: 8px;
+	--messagebox-size-s-content-padding-horizontal: 16px;
+	--messagebox-size-s-content-padding-vertical: 12px;
+	--messagebox-size-s-content-maxWidth: 260px;
+	--messagebox-size-s-content-fontSize: 13px;
+	--messagebox-size-s-content-lineHeight: 18px;
+	--messagebox-size-s-content-fontWeight: 400;
+	--messagebox-size-m-content-padding-horizontal: 20px;
+	--messagebox-size-m-content-padding-vertical: 16px;
+	--messagebox-size-m-content-minWidth: 200px;
+	--messagebox-size-m-content-maxWidth: 280px;
+	--messagebox-size-m-content-fontSize: 15px;
+	--messagebox-size-m-content-lineHeight: 21px;
+	--messagebox-size-m-content-fontWeight: 400;
+	--messagebox-size-l-content-padding-horizontal: 24px;
+	--messagebox-size-l-content-padding-vertical: 20px;
+	--messagebox-size-l-content-maxWidth: 380px;
+	--messagebox-size-l-content-fontSize: 18px;
+	--messagebox-size-l-content-lineHeight: 25px;
+	--messagebox-size-l-content-fontWeight: 400;
+
+	
+	/*
+		@deprecated Используется для MUI TextField
+		TODO: удалить после удаления TextField
+	*/
+	--outlined-input-border-radius: 12px;
+	--outlined-input-border-width: 3px;
+	--outlined-input-size-s-height: 36px;
+	--outlined-input-size-s-line-height: 36px;
+	--outlined-input-size-s-padding: 0 12px;
+	--outlined-input-size-m-height: 42px;
+	--outlined-input-size-m-line-height: 42px;
+	--outlined-input-size-m-padding: 0 14px;
+	--outlined-input-size-l-height: 48px;
+	--outlined-input-size-l-line-height: 48px;
+	--outlined-input-size-l-padding: 0 18px;
+	--outlined-input-size-s-multiline-line-height: 18px;
+	--outlined-input-size-m-multiline-line-height: 22px;
+	--outlined-input-size-l-multiline-line-height: 26px;
+	--outlined-input-size-s-multiline-padding: 8px;
+	--outlined-input-size-m-multiline-padding: 8px;
+	--outlined-input-size-l-multiline-padding: 8px;
+
+	
+	--pickers-paper-border-radius: 12px;
+
+	
+	--radio-size-s-size: 16px;
+	--radio-size-m-size: 18px;
+	--radio-size-l-size: 20px;
+	--radio-border-width: 3px;
+	--radio-label-space-size-s: 5px;
+	--radio-label-space-size-m: 6px;
+	--radio-label-space-size-l: 7px;
+	--radio-label-size-s-min-height: 32px;
+	--radio-label-size-m-min-height: 36px;
+	--radio-label-size-l-min-height: 42px;
+	--radio-label-size-s-font-size: 13px;
+	--radio-label-size-s-line-height: 18px;
+	--radio-label-size-s-font-weight: 400;
+	--radio-label-size-m-font-size: 16px;
+	--radio-label-size-m-line-height: 22px;
+	--radio-label-size-m-font-weight: 400;
+	--radio-label-size-l-font-size: 18px;
+	--radio-label-size-l-line-height: 25px;
+	--radio-label-size-l-font-weight: 400;
+
+	
+	--radio-group-size-s-label-font-size: 13px;
+	--radio-group-size-s-label-line-height: 18px;
+	--radio-group-size-s-label-margin: 8px;
+	--radio-group-size-s-helper-font-size: 13px;
+	--radio-group-size-s-helper-line-height: 16px;
+	--radio-group-size-s-helper-margin: 8px;
+	--radio-group-size-m-label-font-size: 15px;
+	--radio-group-size-m-label-line-height: 21px;
+	--radio-group-size-m-label-margin: 8px;
+	--radio-group-size-m-helper-font-size: 15px;
+	--radio-group-size-m-helper-line-height: 21px;
+	--radio-group-size-m-helper-margin: 8px;
+	--radio-group-size-l-label-font-size: 18px;
+	--radio-group-size-l-label-line-height: 24px;
+	--radio-group-size-l-label-margin: 8px;
+	--radio-group-size-l-helper-font-size: 18px;
+	--radio-group-size-l-helper-line-height: 24px;
+	--radio-group-size-l-helper-margin: 8px;
+
+	
+	--rating-size-s-font-size: 18px;
+	--rating-size-m-font-size: 24px;
+	--rating-size-l-font-size: 30px;
+
+	
+	--select-min-width: 16px;
+	--select-size-s-padding-top: 7px;
+	--select-size-s-padding-right: 8px;
+	--select-size-s-padding-bottom: 7px;
+	--select-size-s-padding-left: 11px;
+	--select-size-s-height: 22px;
+	--select-size-s-line-height: 22px;
+	--select-size-m-padding-top: 7px;
+	--select-size-m-padding-right: 10px;
+	--select-size-m-padding-bottom: 7px;
+	--select-size-m-padding-left: 13px;
+	--select-size-m-height: 28px;
+	--select-size-m-line-height: 28px;
+	--select-size-l-padding-top: 8px;
+	--select-size-l-padding-right: 13px;
+	--select-size-l-padding-bottom: 8px;
+	--select-size-l-padding-left: 18px;
+	--select-size-l-height: 32px;
+	--select-size-l-line-height: 32px;
+	--select-icon-position-top: 0;
+	--select-icon-position-right: 0;
+	--select-size-icon-width: 16px;
+	--select-size-icon-height: 16px;
+	--select-size-s-icon-width: 36px;
+	--select-size-s-icon-height: 36px;
+	--select-size-m-icon-width: 42px;
+	--select-size-m-icon-height: 42px;
+	--select-size-l-icon-width: 48px;
+	--select-size-l-icon-height: 48px;
+
+	
+	--skeleton-border-radius-text: 12px;
+
+	
+	--slider-size-s-mark-label-font-size: 13px;
+	--slider-size-s-mark-label-line-height: 21px;
+	--slider-size-s-mark-label-font-weight: 400;
+	--slider-size-s-value-label-font-size: 13px;
+	--slider-size-s-value-label-line-height: 21px;
+	--slider-size-s-value-label-font-weight: 400;
+	--slider-size-s-value-label-padding: 4px 8px;
+	--slider-size-s-thumb-size: 12px;
+	--slider-size-s-rail-height: 2px;
+	--slider-size-s-rail-border-width: 0;
+	--slider-size-s-track-height: 2px;
+	--slider-size-s-track-border-width: 0;
+	--slider-size-m-mark-label-font-size: 15px;
+	--slider-size-m-mark-label-line-height: 25px;
+	--slider-size-m-mark-label-font-weight: 400;
+	--slider-size-m-value-label-font-size: 15px;
+	--slider-size-m-value-label-line-height: 25px;
+	--slider-size-m-value-label-font-weight: 400;
+	--slider-size-m-value-label-padding: 4px 12px;
+	--slider-size-m-thumb-size: 20px;
+	--slider-size-m-rail-height: 4px;
+	--slider-size-m-rail-border-width: 0;
+	--slider-size-m-track-height: 4px;
+	--slider-size-m-track-border-width: 1px;
+
+	
+	--switch-button-space: 2px;
+	--switch-button-opacity-disabled: 1;
+	--switch-size-s-borderRadius: 8px;
+	--switch-size-s-button-borderRadius: 6px;
+	--switch-size-s-button-width: 12px;
+	--switch-size-s-button-height: 12px;
+	--switch-size-s-button-press-width: 14px;
+	--switch-size-m-borderRadius: 10px;
+	--switch-size-m-button-borderRadius: 8px;
+	--switch-size-m-button-width: 16px;
+	--switch-size-m-button-height: 16px;
+	--switch-size-m-button-press-width: 18px;
+	--switch-size-l-borderRadius: 15px;
+	--switch-size-l-button-borderRadius: 12px;
+	--switch-size-l-button-width: 24px;
+	--switch-size-l-button-height: 24px;
+	--switch-size-l-button-press-width: 26px;
+	--switch-size-l-button-space: 3px;
+	--switch-size-s-border-radius: 8px;
+	--switch-size-m-border-radius: 12px;
+	--switch-size-l-border-radius: 16px;
+	--switch-size-s-width: 28px;
+	--switch-size-m-width: 44px;
+	--switch-size-l-width: 58px;
+	--switch-size-s-height: 16px;
+	--switch-size-m-height: 24px;
+	--switch-size-l-height: 32px;
+	--switch-size-s-thumb-width: 12px;
+	--switch-size-m-thumb-width: 20px;
+	--switch-size-l-thumb-width: 26px;
+	--switch-size-s-thumb-height: 12px;
+	--switch-size-m-thumb-height: 20px;
+	--switch-size-l-thumb-height: 26px;
+	--switch-size-s-thumb-width-active: 14px;
+	--switch-size-m-thumb-width-active: 18px;
+	--switch-size-l-thumb-width-active: 26px;
+	--switch-size-s-thumb-margin: 2px;
+	--switch-size-m-thumb-margin: 2px;
+	--switch-size-l-thumb-margin: 3px;
+	--switch-size-s-thumb-border-radius: 6px;
+	--switch-size-m-thumb-border-radius: 10px;
+	--switch-size-l-thumb-border-radius: 14px;
+	--switch-label-space-size-s: 5px;
+	--switch-label-space-size-m: 6px;
+	--switch-label-space-size-l: 7px;
+	--switch-label-size-s-font-size: 13px;
+	--switch-label-size-m-font-size: 16px;
+	--switch-label-size-l-font-size: 18px;
+	--switch-label-size-s-line-height: 18px;
+	--switch-label-size-m-line-height: 22px;
+	--switch-label-size-l-line-height: 25px;
+	--switch-size-s-min-height: 32px;
+	--switch-size-m-min-height: 36px;
+	--switch-size-l-min-height: 42px;
+
+	
+	--tabs-border-color: var(--color-bg-border);
+	--tabs-indicator-color: var(--color-bg-brand);
+	--tabs-indicator-height: 3px;
+	--tabs-border-height: 1px;
+	--tabs-selected-font-weight: 600;
+	--tabs-size-s-tab-margin: 10px;
+	--tabs-size-s-font-size: 13px;
+	--tabs-size-s-line-height: 18px;
+	--tabs-size-s-font-weight: 500;
+	--tabs-size-m-tab-margin: 10px;
+	--tabs-size-m-font-size: 16px;
+	--tabs-size-m-line-height: 21px;
+	--tabs-size-m-font-weight: 500;
+	--tabs-size-l-tab-margin: 10px;
+	--tabs-size-l-font-size: 18px;
+	--tabs-size-l-line-height: 25px;
+	--tabs-size-l-font-weight: 500;
+
+	
+	--text-list-size-s-font-size: var(--size-typo-s);
+	--text-list-size-s-line-height: var(--line-height-typo-s);
+	--text-list-size-m-font-size: var(--size-typo-m);
+	--text-list-size-m-line-height: var(--line-height-typo-m);
+	--text-list-size-l-font-size: var(--size-typo-l);
+	--text-list-size-l-line-height: var(--line-height-typo-l);
+	--text-list-size-s-marker-width: 20px;
+	--text-list-size-m-marker-width: 24px;
+	--text-list-size-l-marker-width: 28px;
+	--text-list-item-gap: 4px;
+	--text-list-marker-gap: 6px;
+	--text-list-color: var(--color-typo-primary);
+
+	
+	--textarea-border-radius: 12px;
+	--textarea-border-width: 3px;
+	--textarea-size-s-height: 36px;
+	--textarea-size-s-line-height: 18px;
+	--textarea-size-s-padding: 0 12px;
+	--textarea-size-s-multiline-padding: 8px;
+	--textarea-size-m-height: 42px;
+	--textarea-size-m-line-height: 22px;
+	--textarea-size-m-padding: 0 14px;
+	--textarea-size-m-multiline-padding: 8px;
+	--textarea-size-l-height: 48px;
+	--textarea-size-l-line-height: 26px;
+	--textarea-size-l-padding: 0 18px;
+	--textarea-size-l-multiline-padding: 8px;
+	--textarea-helper-text-margin-top: 8px;
+	--textarea-helper-text-size-s-margin-right: 11px;
+	--textarea-helper-text-size-m-margin-right: 13px;
+	--textarea-helper-text-size-l-margin-right: 15px;
+
+	
+	--toggle-button-border-radius: 9px;
+	--toggle-button-margin: 3px;
+	--toggle-button-size-s-height: 30px;
+	--toggle-button-size-m-height: 36px;
+	--toggle-button-size-l-height: 42px;
+	--toggle-button-size-s-padding: 0 13px;
+	--toggle-button-size-m-padding: 0 15px;
+	--toggle-button-size-l-padding: 0 18px;
+	--toggle-button-size-s-font-size: 13px;
+	--toggle-button-size-s-line-height: 18px;
+	--toggle-button-size-s-font-weigth: 500;
+	--toggle-button-size-m-font-size: 16px;
+	--toggle-button-size-m-line-height: 21px;
+	--toggle-button-size-m-font-weigth: 500;
+	--toggle-button-size-l-font-size: 18px;
+	--toggle-button-size-l-line-height: 25px;
+	--toggle-button-size-l-font-weigth: 500;
+
+	
+	--toggle-button-group-border-radius: 12px;
+	--toggle-button-group-not-first-child-margin-left-horizontal: 3px;
+	--toggle-button-group-not-first-child-border-top-left-radius-horizontal: 9px;
+	--toggle-button-group-not-first-child-border-bottom-left-radius-horizontal: 9px;
+	--toggle-button-group-not-last-child-border-top-right-radius-horizontal: 9px;
+	--toggle-button-group-not-last-child-border-bottom-right-radius-horizontal: 9px;
+	--toggle-button-group-not-first-child-margin-top-vertical: 3px;
+	--toggle-button-group-not-first-child-border-top-left-radius-vertical: 9px;
+	--toggle-button-group-not-first-child-border-top-right-radius-vertical: 9px;
+	--toggle-button-group-not-last-child-border-bottom-left-radius-vertical: 9px;
+	--toggle-button-group-not-last-child-border-bottom-right-radius-vertical: 9px;
+
+	
+	--tooltip-color-bg: rgb(0 0 0 / 85%);
+	--tooltip-color-typo: rgb(255 255 255);
+	--tooltip-border-radius: 12px;
+	--tooltip-size-s-line-height: 12px;
+	--tooltip-size-m-line-height: 14px;
+	--tooltip-size-l-line-height: 16px;
+	--tooltip-size-s-content-space-all: 10px;
+	--tooltip-size-m-content-space-all: 11px 10px;
+	--tooltip-size-l-content-space-all: 13px;
+	--tooltip-shadow: 0 10px 20px -5px rgb(0 0 0 / 40%);
+	--tooltip-max-width: 400px;
+	--tooltip-placement-horizontal-margin: 0 0.5em;
+	--tooltip-placement-vertical-margin: 0.5em 0;
+
+	
+	--typography-font-family: inherit;
+	--typography-font-weight-thin: 100;
+	--typography-font-weight-light: 300;
+	--typography-font-weight-regular: 400;
+	--typography-font-weight-medium: 500;
+	--typography-font-weight-bold: 700;
+	--typography-letter-spacing-xs: 0.6px;
+	--typography-letter-spacing-s: 1px;
+	--typography-letter-spacing-m: 2px;
+
+
+}
+	</style><style data-emotion="css depviu">@media print{.css-depviu{position:absolute!important;}}</style><div class="header-fragment dWHmF65b" data-qa="header"><div data-qa="container" style="padding-top:0;padding-bottom:0;--container-max-width:1200px" class="tyX90oKw"><div class="Xq_OGp62"><div class="rvzZgFK6" style="--logo-height:28px" data-qa="logo"><a href="https://yoomoney.ru/" class="zzgZBz6p"><svg viewBox="0 0 92 20" xmlns="http://www.w3.org/2000/svg"><path d="M33.9287 15.222H36.2782V9.5425C36.2782 8.34 37.1107 7.9145 37.9247 7.9145C38.8127 7.9145 39.4047 8.4695 39.4047 9.5425V15.222H41.7542V9.5425C41.7542 8.3215 42.5867 7.9145 43.4007 7.9145C44.2887 7.9145 44.8807 8.4695 44.8807 9.5425V15.222H47.2302V9.3575C47.2302 6.9895 45.7502 5.75 43.9187 5.75C42.6977 5.75 41.8282 6.305 41.1622 7.119C40.5702 6.2125 39.6082 5.75 38.5167 5.75C37.5177 5.75 36.7592 6.194 36.1672 6.86L36.0377 5.9535H33.9287V15.222Z" fill="var(--color-typo-primary)"></path><path d="M53.9553 5.75C51.1063 5.75 49.0157 7.8035 49.0157 10.5785C49.0157 13.372 51.1063 15.407 53.9553 15.407C56.8043 15.407 58.8948 13.372 58.8948 10.5785C58.8948 7.8035 56.8043 5.75 53.9553 5.75ZM53.9553 7.9145C55.4538 7.9145 56.4342 8.9875 56.4342 10.5785C56.4342 12.188 55.4538 13.261 53.9553 13.261C52.4568 13.261 51.4577 12.188 51.4577 10.5785C51.4577 8.9875 52.4568 7.9145 53.9553 7.9145Z" fill="var(--color-typo-primary)"></path><path d="M60.8838 15.222H63.2333V10.005C63.2333 8.451 64.3063 7.933 65.2868 7.933C66.3783 7.933 67.1553 8.636 67.1553 10.005V15.222H69.5048V9.635C69.5048 7.082 67.8398 5.75 65.8603 5.75C64.8243 5.75 63.8808 6.1385 63.1408 6.8785L63.0113 5.9535H60.8838V15.222Z" fill="var(--color-typo-primary)"></path><path d="M76.1941 15.407C78.4326 15.407 80.0421 14.3525 80.5971 12.5025L78.4141 12.0585C78.1181 12.8355 77.4151 13.372 76.1941 13.372C74.8621 13.372 73.9186 12.743 73.6966 11.3H80.5786C80.6526 10.9485 80.6896 10.5785 80.6896 10.2455C80.6896 7.563 78.8026 5.75 76.0831 5.75C73.2711 5.75 71.2916 7.822 71.2916 10.634C71.2916 13.3905 73.1231 15.407 76.1941 15.407ZM76.0831 7.6925C77.2671 7.6925 78.0256 8.34 78.2291 9.5055H73.7706C74.1036 8.2845 75.0101 7.6925 76.0831 7.6925Z" fill="var(--color-typo-primary)"></path><path d="M81.2328 5.9535L85.2103 15.1665L83.6193 19.292H86.0428L91.1673 5.9535H88.6698L86.4313 12.2065L83.8413 5.9535H81.2328Z" fill="var(--color-typo-primary)"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8.23663 9.97273C8.25147 4.47884 12.7503 0 18.4037 0C24.002 0 28.6351 4.49367 28.5708 10C28.5708 15.5063 24.002 20 18.4037 20C12.8145 20 8.25158 15.5841 8.23663 10.0274V17.4683H4.6331L0 2.91138H8.23663V9.97273ZM14.6071 10C14.6071 12.0253 16.3445 13.7342 18.4037 13.7342C20.5272 13.7342 22.2002 12.0253 22.2002 10C22.2002 7.97469 20.4628 6.26582 18.4037 6.26582C16.3445 6.26582 14.6071 7.97469 14.6071 10Z" fill="#8B3FFD"></path></svg></a></div><style data-emotion="css 4l4hvm">.css-4l4hvm{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;margin-left:auto;margin-right:auto;}</style><div class="MuiBox-root css-4l4hvm"><style data-emotion="css 120gsus">.css-120gsus{margin-right:32px;}</style><div class="MuiBox-root css-120gsus"><style data-emotion="css 1ra4ukb">.css-1ra4ukb{text-align:center;-webkit-flex:0 0 auto;-ms-flex:0 0 auto;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:rgba(0, 0, 0, 0.54);-webkit-transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;font-size:var(--size-typo-m);color:unset;padding:0;}.css-1ra4ukb.Mui-disabled{background-color:transparent;color:rgba(0, 0, 0, 0.26);}.css-1ra4ukb.MuiIconButton-loading{color:transparent;}@media (hover: hover){.css-1ra4ukb:hover{background-color:transparent;opacity:90%;}}@media (pointer){.css-1ra4ukb:active{background-color:transparent;opacity:90%;}}.css-1ra4ukb.Mui-disabled{background-color:transparent;color:var(--color-typo-disable);opacity:50%;}.css-1ra4ukb.MuiIconButton-round{overflow:clip;}</style><style data-emotion="css o92afn">.css-o92afn{display:-webkit-inline-box;display:-webkit-inline-flex;display:-ms-inline-flexbox;display:inline-flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0;border:0;margin:0;border-radius:0;padding:0;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;-webkit-text-decoration:none;text-decoration:none;color:inherit;text-align:center;-webkit-flex:0 0 auto;-ms-flex:0 0 auto;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:rgba(0, 0, 0, 0.54);-webkit-transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;font-size:var(--size-typo-m);color:unset;padding:0;}.css-o92afn::-moz-focus-inner{border-style:none;}.css-o92afn.Mui-disabled{pointer-events:none;cursor:default;}@media print{.css-o92afn{-webkit-print-color-adjust:exact;color-adjust:exact;}}.css-o92afn.Mui-disabled{background-color:transparent;color:rgba(0, 0, 0, 0.26);}.css-o92afn.MuiIconButton-loading{color:transparent;}@media (hover: hover){.css-o92afn:hover{background-color:transparent;opacity:90%;}}@media (pointer){.css-o92afn:active{background-color:transparent;opacity:90%;}}.css-o92afn.Mui-disabled{background-color:transparent;color:var(--color-typo-disable);opacity:50%;}.css-o92afn.MuiIconButton-round{overflow:clip;}</style><button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-o92afn" tabindex="0" type="button" data-qa="search-button" aria-label="Поиск"><span class="MuiIconButton-loadingWrapper" style="display:contents"><style data-emotion="css 1dya3jy">.css-1dya3jy{display:none;position:absolute;visibility:visible;top:50%;left:50%;-webkit-transform:translate(-50%, -50%);-moz-transform:translate(-50%, -50%);-ms-transform:translate(-50%, -50%);transform:translate(-50%, -50%);color:rgba(0, 0, 0, 0.26);}</style><span class="MuiIconButton-loadingIndicator css-1dya3jy"></span></span><svg color="brand" fill="var(--color-typo-brand)" clip-path="" class="yyJ5LoHN" style="width:24px;height:24px" data-qa="icon"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M10 4C6.68629 4 4 6.68629 4 10C4 13.3137 6.68629 16 10 16C13.3137 16 16 13.3137 16 10C16 6.68629 13.3137 4 10 4ZM2 10C2 5.58172 5.58172 2 10 2C14.4183 2 18 5.58172 18 10C18 14.4183 14.4183 18 10 18C5.58172 18 2 14.4183 2 10Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M17.7071 16.2929L22 20.5858L20.5858 22L16.2929 17.7071L17.7071 16.2929Z"></path></g></svg></button></div><style data-emotion="css 4xjgmj">.css-4xjgmj{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;}</style><div class="MuiBox-root css-4xjgmj" data-qa="menu"><div class="QH1G165J" data-qa="menu-item-myOperations"><style data-emotion="css 1k67rl0">.css-1k67rl0{-webkit-text-decoration:none;text-decoration:none;text-decoration-color:currentColor;color:var(--color-link);}@media (hover: hover){.css-1k67rl0:hover{opacity:0.8;}}@media (hover: none){.css-1k67rl0:active{opacity:0.8;}}</style><style data-emotion="css 1gbp82k">.css-1gbp82k{margin:0;font-size:var(--size-typo-m);line-height:var(--line-height-typo-m);color:#1976d2;font-size:var(--size-typo-m);line-height:var(--line-height-typo-m);-webkit-text-decoration:none;text-decoration:none;text-decoration-color:currentColor;color:var(--color-link);}@media (hover: hover){.css-1gbp82k:hover{opacity:0.8;}}@media (hover: none){.css-1gbp82k:active{opacity:0.8;}}</style><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone qB4nZ7Um css-1gbp82k" href="https://yoomoney.ru/" data-qa="myOperations">Главная</a></div><div class="QH1G165J" data-qa="menu-item-transfers"><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone qB4nZ7Um css-1gbp82k" href="https://yoomoney.ru/transfer" data-qa="transfers">Переводы</a></div><div class="QH1G165J" data-qa="menu-item-services"><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone qB4nZ7Um css-1gbp82k" href="https://yoomoney.ru/services" data-qa="services">Сервисы</a></div><div class="QH1G165J" data-qa="menu-item-bankCards"><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone qB4nZ7Um css-1gbp82k" href="https://yoomoney.ru/cards" data-qa="bankCards">Карты</a></div></div></div><style data-emotion="css huskxe">.css-huskxe{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;gap:16px;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;}</style><div class="MuiBox-root css-huskxe"><div data-qa="user"><a data-qa="user-enter" tabindex="0" role="button" href="https://yoomoney.ru/yooid/login?origin=Wallet" data-react-aria-pressable="true" class="yJctthBE ui-kit-button-root medium contained active"><span data-qa="button-start-icon" class="Xfa7oFCa medium"><svg fill="currentColor" clip-path="" class="yyJ5LoHN" style="width:24px;height:24px"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M8 2L18 2C20.2091 2 22 3.79086 22 6V18C22 20.2091 20.2091 22 18 22H8V20H18C19.1046 20 20 19.1046 20 18V6C20 4.89543 19.1046 4 18 4H8V2ZM11.5858 11L9.29289 8.70711L10.7071 7.29289L14.7071 11.2929C15.0976 11.6834 15.0976 12.3166 14.7071 12.7071L10.7071 16.7071L9.29289 15.2929L11.5858 13H2V11H11.5858Z"></path></g></svg></span>Войти</a></div></div></div></div></div></div></div><div class="page-layout page-layout_page_doc page-layout_external-layout_enabled page-layout_content-position_center i-bem" data-bem='{"page-layout":{"isUserAuthorized":false}}'><div class="page-layout__doc-content"><div class="tag-group tag-group_size_s tag-group_link_yes tag-group_view_pseudo"><div class="tag-group__item"><a class="button button_type_link button_size_s button_view_pseudo button__control i-bem" data-bem='{"button":{}}' role="link" href="/about"><span class="button__text">ЮMoney</span></a></div><div class="tag-group__item"><a class="button button_type_link button_size_s button_view_pseudo button__control i-bem" data-bem='{"button":{}}' role="link" href="/legal"><span class="button__text">Юридическая информация</span></a></div></div><div class="page-layout__main-content page-layout__main-content_wide_l"><div class="island"><div class="island__section"><h1 class="title title_level_1">Правила проведения конкурса «Хакатон: агентизация платежей с MCP ЮKassa» (далее — Правила)</h1><h2 class="title title_level_2">1. Общие положения</h2><p class="paragraph paragraph_indent_xs"><b>1.1.</b> Организатор — общество с ограниченной ответственностью небанковская кредитная организация «ЮМани» (далее также — НКО), расположенное по адресу: 115035, город Москва, Садовническая улица, дом 82, строение 2, ОГРН 1127711000031.</p><p class="paragraph paragraph_indent_xs"><b>1.2.</b> Конкурс «Хакатон: агентизация платежей с MCP ЮKassa» (далее — Конкурс, Хакатон) представляет собой соревнование по решению задач, которое проходит в онлайн формате в порядке, предусмотренном настоящими Правилами.</p><p class="paragraph paragraph_indent_xs"><b>1.3.</b> Оператором Конкурса является ИП Алюшина Ангелина Олеговна (ИНН 780161603698), осуществляющая организационно-техническую реализацию Конкурса.</p><p class="paragraph paragraph_indent_xs"><b>1.4.</b> Конкурс не является лотереей либо иной основанной на риске азартной игрой, Организатор не имеет в качестве цели проведения Конкурса рекламу собственных товаров, работ, услуг. </p><p class="paragraph paragraph_indent_xs"><b>1.5.</b> Участие в Конкурсе является безвозмездным. Организационный взнос за участие в Конкурсе не взимается.</p><p class="paragraph paragraph_indent_m"><b>1.6.</b> Конкурс проводится в онлайн формате с использованием систем видеоконференцсвязи Zoom или иной аналогичной по усмотрению Организатора, а также онлайн-инструмент с общим доступом всех участников и Жюри.</p><h2 class="title title_level_2">2. Термины и определения</h2><p class="paragraph paragraph_indent_xs"><b>Сервис «ЮKassa»</b> — комплекс правоотношений, возникающих между НКО и контрагентами в связи с осуществлением переводов денежных средств или оказанием сопутствующих, в том числе информационно-технологических услуг.</p><p class="paragraph paragraph_indent_xs"><b>MCP (Model Context Protocol)</b> — открытый стандарт, по которому ИИ-приложения могут работать с инструментами внешних сервисов. С помощью MCP-сервера ЮKassa можно подключить возможности ЮKassa к ИИ-платформе или ИИ-агенту.</p><p class="paragraph paragraph_indent_xs"><b>Трек</b> — это тематический раздел конкурсных задач Конкурса. Наличие и количество Треков, а также их уровень сложности определяется Организатором и могут быть изменены/отменены до начала мероприятия.</p><p class="paragraph paragraph_indent_m"><b>Жюри</b> — сотрудники Организатора в количестве 6-ти человек, оценивающие решения задач в рамках Треков Конкурса. </p><h2 class="title title_level_2">3. Сроки проведения Конкурса</h2><p class="paragraph paragraph_indent_xs"><b>3.1.</b> Общий Срок проведения Конкурса — со 2 ноября 2026 г. по 6 декабря 2026 г., включая:</p><p class="paragraph paragraph_indent_xs">3.1.1. Срок подачи заявки на участие в Конкурсе: с 00 ч 00 мин 2 ноября 2026 г. по 10 ч 00 мин 4 декабря 2026 г.</p><p class="paragraph paragraph_indent_xs"> 3.1.2. Срок выполнения заданий Конкурса: <br>1-й этап: 5 декабря 2026 г. с 12 ч 00 мин по 18 ч 00 мин; <br>2-й этап: 5 декабря 2026 г. с 22 ч 00 мин по 12 ч 00 мин 6 декабря 2026г. </p><p class="paragraph paragraph_indent_xs">3.1.3. Срок подведения итогов Конкурса и определения Победителей: 6 декабря 2026 г. — с 16 ч 00 мин по 18 ч 00 мин.</p><p class="paragraph paragraph_indent_m"><b>3.2.</b> Все сроки, указанные в Правилах, исчисляются по московскому времени. </p><h2 class="title title_level_2">4. Условия участия в Конкурсе</h2><p class="paragraph paragraph_indent_xs"><b>4.1.</b> Принять участие в Конкурсе может физическое лицо, соответствующее в совокупности следующим требованиям:</p><ul class="list list_type_itemized-disc list_indent_none list_indent-bottom_xs"><li class="list__item"><p class="paragraph paragraph_last_yes">достижение 18 лет;</p></li><li class="list__item"><p class="paragraph paragraph_last_yes">заполнена и отправлена заявка на участие на сайте Организатора.</p></li></ul><p class="paragraph paragraph_indent_xs"><b>4.2.</b> Участник вправе участвовать в Конкурсе индивидуально или в составе команды до 5 (пяти) человек включительно (далее — Команда). Члены Команды должны соответствовать требованиям пункта 4.1 Правил. При несоответствии одного или более членов Команды требованиям, Оператор вправе дисквалифицировать Команду в полном объеме.</p><p class="paragraph paragraph_indent_xs">Один Участник вправе находиться в составе только одной Команды. По истечении срока подачи заявок на участие в Конкурсе, указанного в пункте 3.1.1 Правил, выход Участника из Команды и/или переход в другую Команду не допускается.</p><p class="paragraph paragraph_indent_xs"><b>4.3.</b> В течение срока подачи заявок на участие в Конкурсе, указанного в пункте 3.1.1 Правил, Организатор по мере получения заявок проводит отбор поступивших заявок на релевантность теме Хакатона (далее — Модерация). По итогам Модерации Организатор отправляет на электронную почту Участника, указанную в заявке, письмо с решением о результатах отбора (отказ в участии/подтверждение участия). Решение Организатора является окончательным и оспариванию не подлежит. </p><p class="paragraph paragraph_indent_m"><b>4.4.</b> С момента получения от Организатора электронного письма о подтверждении участия в Конкурсе физическое лицо считается Участником Конкурса, а настоящие Правила принимают силу договора между Организатором и Участником.</p><h2 class="title title_level_2">5. Правила проведения Конкурса</h2><p class="paragraph paragraph_indent_xs"><b>5.1.</b> Хакатон проходит в 2 (двух) Треках: </p><p class="paragraph paragraph_indent_xs">Первый Трек — ИИ внутри бизнеса: «Сделайте свой бизнес агентным», в рамках которого предусмотрено задание:</p><p class="paragraph paragraph_indent_xs">Интегрируйте MCP ЮKassa в существующий бизнес, продукт или бизнес-процесс и создайте ИИ-агента, который самостоятельно выполняет коммерческую или платёжную задачу. Используйте MCP ЮKassa в ключевых сценариях работы агента. Дополнительно можно использовать API ЮKassa и другие внешние инструменты. Покажите, какую задачу вашего бизнеса агент способен выполнить быстрее или лучше человека благодаря доступу к платёжной инфраструктуре ЮKassa.</p><p class="paragraph paragraph_indent_xs">Второй Трек — «Интегратор: «Создайте ИИ-решение для клиентов», в рамках которого предусмотрено задание:</p><p class="paragraph paragraph_indent_xs">Создайте готового ИИ-агента, автоматизацию или интеграционное решение на базе MCP ЮKassa, которое решает типовую задачу бизнеса и может быть повторно развёрнуто у других клиентов ЮKassa. Решение должно быть универсальным: после первоначальной настройки другой клиент должен иметь возможность подключить его к своему магазину и использовать без разработки собственного решения с нуля. Используйте MCP ЮKassa в ключевых сценариях работы. Дополнительно можно использовать API ЮKassa и другие внешние инструменты.</p><p class="paragraph paragraph_indent_xs">В рамках каждого Трека обязательно использование языковой модели.</p><p class="paragraph paragraph_indent_xs"><b>5.2.</b> Каждый Участник/Команда выбирает один из двух Треков для выполнения.</p><p class="paragraph paragraph_indent_xs"><b>5.3.</b> Участнику запрещается:</p><ul class="list list_type_itemized-disc list_indent_none list_indent-bottom_xs"><li class="list__item"><p class="paragraph paragraph_last_yes">копировать и заимствовать решения заданий других Участников,</p></li><li class="list__item"><p class="paragraph paragraph_last_yes">нарушать авторские и иные интеллектуальные права при подготовке решения любой Задачи Конкурса, в частности, при подготовке и разработке алгоритмов, написании программного кода в рамках Конкурса,</p></li><li class="list__item"><p class="paragraph paragraph_last_yes">совершать любые действия, которые могут привести к нанесению ущерба Организатору, Оператору, а также от любых действий, связанных с риском для жизни и здоровья.</p></li></ul><p class="paragraph paragraph_indent_xs">В случае установления Организатором факта нарушения данного пункта, Организатор вправе исключить Участника из Конкурса.</p><p class="paragraph paragraph_indent_xs"><b>5.4.</b> Выполнение заданий в выбранном Треке осуществляется в 2 (два) этапа, где 1-й этап — это «Pre-check», а 2-й этап — Финал, и в сроки, предусмотренные пунктом 3.1.2 Правил, в следующем порядке:</p><p class="paragraph paragraph_indent_xs">5.4.1. В 1-м этапе «Pre-check» каждый Участник/Команда должны подготовить описание проекта, а именно: Выбранный трек, Название проекта, Проблема и целевая аудитория (для кого создаётся решение и какую проблему решает), Описание решения (как работает продукт, какой сценарий реализуется); Использование ИИ и MCP ЮKassa (какую роль выполняет ИИ, какие возможности MCP используются); Ценность решения для бизнеса или конечного пользователя. Также Участник/Команда вправе предоставить иные материалы, которые, по их мнению, отражают выполнение ими заданий в рамках Трека.</p><p class="paragraph paragraph_indent_xs">5.4.2. В течение срока, указанного в первом абзаце пункта 3.1.2 Правил, Жюри Организатора оценивает предоставленные Участниками/Командами проекты в следующем порядке:</p><p class="paragraph paragraph_indent_xs">1) Проверка предоставленного Участником/Командой проекта на соответствие критериям:</p><table class="table table_theme_doc" cellpadding="0" cellspacing="0"><thead class="table__head"><tr class="table__row"><td class="table__cell">Название критерия</td><td class="table__cell">Оценка<br>(соответствует/не соответствует)</td></tr></thead><tbody class="table__body"><tr class="table__row"><td class="table__cell">Соответствие тематике Хакатона или выбранному Треку</td><td class="table__cell"> </td></tr><tr class="table__row"><td class="table__cell">Предусмотрено использование MCP ЮKassa</td><td class="table__cell"> </td></tr><tr class="table__row"><td class="table__cell">Предусмотрено содержательное использование ИИ</td><td class="table__cell"> </td></tr><tr class="table__row"><td class="table__cell">Понятное изложение сути проекта и решаемой задачи</td><td class="table__cell"> </td></tr><tr class="table__row"><td class="table__cell">Раскрыта ценность решения</td><td class="table__cell"> </td></tr></tbody></table><br><p class="paragraph paragraph_indent_xs">2) При условии присвоения проекту Участника/Команды оценки «Соответствует» по всем критериям из подпункта 1 пункта 5.4.2 Правил, далее Жюри Организатора оценивает проекты по следующим критериям, где максимальная оценка составляет 15 баллов:</p><table class="table table_theme_doc" cellpadding="0" cellspacing="0"><thead class="table__head"><tr class="table__row"><td class="table__cell"><p class="paragraph paragraph_indent_xs paragraph_last_yes">Название критерия</p></td><td class="table__cell"><p class="paragraph paragraph_indent_xs paragraph_last_yes"> Оценка от 0 до 3 баллов, где <br>0 баллов — критерий не раскрыт; <br>1 балл — критерий слабо раскрыт, потенциал сомнителен; <br>2 балла — раскрыт достаточно, решение перспективно; <br>3 — раскрыт убедительно, решение обладает высоким потенциалом. </p></td></tr></thead><tbody class="table__body"><tr class="table__row"><td class="table__cell">Актуальность проблемы — насколько реальна и востребована решаемая задача</td><td class="table__cell"> </td></tr><tr class="table__row"><td class="table__cell">Бизнес-ценность — потенциальный экономический эффект или польза для пользователя</td><td class="table__cell"> </td></tr><tr class="table__row"><td class="table__cell">Целесообразность использования MCP ЮKassa — насколько органично платёжные возможности встроены в решение</td><td class="table__cell"> </td></tr><tr class="table__row"><td class="table__cell">Целесообразность использования ИИ и агентности — насколько оправдано использование ИИ в рамках выбранного сценария</td><td class="table__cell"> </td></tr><tr class="table__row"><td class="table__cell">Потенциал практического применения — насколько решение применимо в реальных бизнес-процессах</td><td class="table__cell"> </td></tr></tbody></table><br><p class="paragraph paragraph_indent_xs">3) По результатам оценки проектов Участников/Команд по критериям из подпункта 2 пункта 5.4.2 Правил Жюри Организатора формирует рейтинг Участников/Команд в каждом Треке с присвоением порядкового номера в зависимости от количества набранных баллов по критериям из подпункта 2 пункта 5.4.2 Правил.</p><p class="paragraph paragraph_indent_xs">Во 2-й этап проведения Хакатона в каждом Треке проходят первые 15 (пятнадцать) Участников/Команд из сформированного Организатором списка. При этом, при равенстве у Участников/Команд количества набранных баллов по критериям из подпункта 2 пункта 5.4.2 Правил Жюри Организатора оценивает проект таких Участников/Команд на предмет бизнес-ценности и целесообразности использования MCP ЮKassa и отдает приоритет проекту Участника/Команды, который соответствует предмету оценки.</p><p class="paragraph paragraph_indent_xs">Жюри сообщает об успешно прошедших 1-й этап «Pre-check» Участниках/Командах в своем telegram-канале, посвященном Хакатону. Жюри вправе не раскрывать оценки, присвоенные проектам Участников/Команд в 1-м этапе «Pre-check».</p><p class="paragraph paragraph_indent_xs">5.4.3. В течение срока, указанного во втором абзаце пункта 3.1.2 Правил, Участник/Команда, которые успешно прошли 1-й этап «Pre-check», завершают выполнение заданий в выбранном Треке и направляют Организатору проект, включая файл презентации, документацию со ссылкой на репозиторий (хранилище).</p><p class="paragraph paragraph_indent_m">5.4.4. После сдачи Участниками/Командами проектов, с учетом регламента, озвученного Организатором в процессе проведения Хакатона, Участник/Команда осуществляет защиту (питчинг) проекта.</p><p class="paragraph paragraph_indent_xs"><b>5.5.</b> Порядок определения Победителей.</p><p class="paragraph paragraph_indent_xs">5.5.1. В течение срока, указанного в пункте 3.1.3 Правил, Жюри Организатора определяет 6 (шесть) Победителей Конкурса, включая 3-х Победителей в первом Треке и 3-х Победителей во втором Треке. Выбранные в каждом Треке Победители в зависимости от набранного количества баллов распределяются по призовым местам: I место, II место, III место.</p><p class="paragraph paragraph_indent_m">5.5.2. Жюри оценивает выполненное Участниками/Командами задание в выбранном Треке по критериям и показателям критериев с присвоением баллов следующим образом:</p><p class="paragraph paragraph_indent_xs"><b>Бизнес и продукт: максимум 35 баллов</b></p><table class="table table_theme_doc" cellpadding="0" cellspacing="0"><tr class="table__row"><td class="table__cell">Решение реальной проблемы, актуальность задачи</td><td class="table__cell">5</td></tr><tr class="table__row"><td class="table__cell">Применимость для бизнеса, внутренних процессов</td><td class="table__cell">5</td></tr><tr class="table__row"><td class="table__cell">Окупаемость</td><td class="table__cell">5</td></tr><tr class="table__row"><td class="table__cell">MVP , отделение важного от второстепенного</td><td class="table__cell">5</td></tr><tr class="table__row"><td class="table__cell">Возможность масштабирования</td><td class="table__cell">5</td></tr><tr class="table__row"><td class="table__cell">Применение ИИ обоснованно</td><td class="table__cell">5</td></tr><tr class="table__row"><td class="table__cell">Disrupt project — радикальное изменение процесса</td><td class="table__cell">5</td></tr></table><br><p class="paragraph paragraph_indent_xs"><b>Технологии: максимум 26 баллов</b></p><table class="table table_theme_doc" cellpadding="0" cellspacing="0"><tr class="table__row"><td class="table__cell">Степень проработки</td><td class="table__cell">7</td></tr><tr class="table__row"><td class="table__cell">Все коммиты сделаны во время Хакатона</td><td class="table__cell">5</td></tr><tr class="table__row"><td class="table__cell">Наличие документации</td><td class="table__cell">4</td></tr><tr class="table__row"><td class="table__cell">Обоснованное применение МСР</td><td class="table__cell">6</td></tr><tr class="table__row"><td class="table__cell">Наличие кода со ссылкой на репозиторий для чтения</td><td class="table__cell">4</td></tr></table><br><p class="paragraph paragraph_indent_xs"><b>ИИ-судья, проверка качества кода: максимум 4 балла</b></p><table class="table table_theme_doc" cellpadding="0" cellspacing="0"><tr class="table__row"><td class="table__cell">Корректность работы</td><td class="table__cell">1</td></tr><tr class="table__row"><td class="table__cell">Безопасность</td><td class="table__cell">1</td></tr><tr class="table__row"><td class="table__cell">Надёжность</td><td class="table__cell">1</td></tr><tr class="table__row"><td class="table__cell">Структура и читаемость кода</td><td class="table__cell">1</td></tr></table><br><p class="paragraph paragraph_indent_xs"><b>Презентации: максимум 15 баллов</b></p><table class="table table_theme_doc" cellpadding="0" cellspacing="0"><tr class="table__row"><td class="table__cell">Качество представления</td><td class="table__cell">3</td></tr><tr class="table__row"><td class="table__cell">Демо</td><td class="table__cell">7</td></tr><tr class="table__row"><td class="table__cell">Последовательность в структуре материала</td><td class="table__cell">5</td></tr></table><br><p class="paragraph paragraph_indent_xs"><b>МСР, агентность и автономность: максимум 20 баллов</b></p><table class="table table_theme_doc" cellpadding="0" cellspacing="0"><tr class="table__row"><td class="table__cell">Глубина проработки функционала с использованием МСР</td><td class="table__cell">7</td></tr><tr class="table__row"><td class="table__cell">Агентность</td><td class="table__cell">7</td></tr><tr class="table__row"><td class="table__cell">Автономность</td><td class="table__cell">6</td></tr></table><br><p class="paragraph paragraph_indent_xs">5.5.3. Минимальное количество баллов, которое должен набрать Победитель, чтобы попасть в распределение призовых мест, составляет 70 баллов. Баллы, набранные Победителем в 1-м этапе «Pre-check», не учитываются (не суммируются) во 2-м этапе в общем количестве баллов, набранных по итогам оценки по критериям в соответствии с пунктом 5.5.2 Правил.</p><p class="paragraph paragraph_indent_m">5.5.4. Жюри сообщает о присвоенных Участникам/Командам баллах по критериям и показателям критериев в онлайн-эфире проведения Конкурса, а также дублирует данную информацию в своем telegram-канале, посвященном Хакатону.</p><h2 class="title title_level_2">6. Призы и порядок их вручения</h2><p class="paragraph paragraph_indent_xs"><b>6.1.</b> В рамках Конкурса предоставляются следующие призы: <br>За I место — 574 115,00 руб. <br>За II место — 344 230,00 руб. <br>За III место — 229 287,00 руб. <br>Общий призовой фонд составляет 2 295 264,00 руб. </p><p class="paragraph paragraph_indent_xs"><b>6.2.</b> Победители считаются уведомленными, что НКО, выступая налоговым агентом, исчисляет НДФЛ (по формуле: Сумма приза — 4000,00 руб. (согласно пп. 28 ст. 217 НК РФ) × Ставка НДФЛ), удерживает его из суммы приза и перечисляет в бюджет соответствующего уровня согласно требованиям НК РФ, а также предоставляет в налоговые органы Справку о доходах и суммах налога физического лица, ставшего обладателем приза. Сумма приза подлежит обложению налогом на доходы физических лиц по ставке 13% (согласно п. 1 ст. 224 НК РФ). </p><p class="paragraph paragraph_indent_xs"><b>6.3.</b> В рамках Конкурса одному Участнику/одной Команде может быть предоставлен только один приз.</p><p class="paragraph paragraph_indent_xs">6.3.1. В случае, если призовое место заняла Команда, то приз распределяется равными частями пропорционально количеству участников Команды.</p><p class="paragraph paragraph_indent_xs"><b>6.4.</b> Вручение призов осуществляется Организатором путем перечисления денежных средств на банковские реквизиты Победителя, которым является Участник без Команды и все участники в составе Команды, после получения от Победителя всей запрошенной информации/документов, а именно:</p><ul class="list list_type_itemized-disc list_indent_none list_indent-bottom_xs"><li class="list__item"><p class="paragraph paragraph_last_yes">паспортные данные или данные иного документа, удостоверяющего личность, включая имя, фамилия, отчество, пол, дата и место рождения, серия и номер документа, дата и место выдачи документа, адрес регистрации;</p></li><li class="list__item"><p class="paragraph paragraph_last_yes">ИНН;</p></li><li class="list__item"><p class="paragraph paragraph_last_yes">фотография/скан-копия паспорта или иного документа, удостоверяющего личность (страницы, содержание паспортные данные, сведения об имени, дате рождения, адресе места жительства);</p></li><li class="list__item"><p class="paragraph paragraph_last_yes">фотография/скан-копия свидетельства о постановке на учет в налоговом органе физического лица по месту жительства на территории РФ / ИНН, присвоенный в стране гражданства (при наличии);</p></li><li class="list__item"><p class="paragraph paragraph_last_yes">банковские реквизиты (БИК банка, наименование банка, номер банковского счёта, оформленного на имя Победителя в банке РФ);</p></li><li class="list__item"><p class="paragraph paragraph_last_yes">согласие на обработку персональных данных.</p></li></ul><p class="paragraph paragraph_indent_xs">Документы, составленные на иностранном языке, предоставляются на государственном (официальном) языке соответствующего иностранного государства с переводом на русский язык, удостоверенным нотариусом.</p><p class="paragraph paragraph_indent_xs"><b>6.5.</b> Победитель предоставляет указанные в пункте 6.4 Правил информацию и документы в течение 7 (семи) дней со дня объявления результатов Конкурса путем заполнения специальной формы Организатора, ссылку на которую Организатор направляет Победителям дополнительно.</p><p class="paragraph paragraph_indent_xs"><b>6.6.</b> Оператор осуществляет перечисление денежных средств на банковские реквизиты, предоставленные Победителем, в течение 14 (четырнадцати) дней с момента предоставления Победителями документов, указанных в пункте 6.4 Правил. Организатор не несет ответственности за правильность предоставленных Победителем данных, в том числе банковских реквизитов. Приз считается врученным с момента списания суммы приза с корреспондентского счета Оператора.</p><p class="paragraph paragraph_indent_xs"><b>6.7.</b> Организатор не осуществляет предоставление Приза на банковские счета в иностранных банках.</p><p class="paragraph paragraph_indent_xs"><b>6.8.</b> Участник лишается статуса Победителя, а приз считается невостребованным в следующих случаях:</p><ul class="list list_type_itemized-disc list_indent_none list_indent-bottom_xs"><li class="list__item"><p class="paragraph paragraph_last_yes">Победитель не предоставил информацию/документы, указанные в пункте 6.4 Правил;</p></li><li class="list__item"><p class="paragraph paragraph_last_yes">Победитель предоставил информацию/документы, указанные в пункте 6.4 Правил, не в полном объеме;</p></li><li class="list__item"><p class="paragraph paragraph_last_yes">Победитель отказался от вручения Приза;</p></li></ul><p class="paragraph paragraph_indent_m">Организатор вправе распорядиться Призом иным способом по своему усмотрению.</p><h2 class="title title_level_2">7. Дополнительные условия</h2><p class="paragraph paragraph_indent_xs"><b>7.1.</b> НКО обеспечивает всем заинтересованным лицам возможность ознакомиться с Правилами, а также с изменениями, вносимыми в Правила, путем их публикации на сайте НКО — <a class="link link_theme_normal link__control i-bem" data-bem='{"link":{}}' role="link" href="/document/xakaton-agentizaciya-platejeie-s-mcp-yookassa">https://yoomoney.ru/document/xakaton-agentizaciya-platejeie-s-mcp-yookassa</a>. НКО вправе использовать дополнительные средства доведения до заинтересованных лиц предложения об участии в Конкурсе, сопровождающегося кратким изложением Правил. </p><p class="paragraph paragraph_indent_xs"><b>7.2.</b> По всем вопросам, связанным с участием в Конкурсе, следует обращаться к Организатору по адресу <a class="link link_theme_normal link_type_underlined link__control i-bem" data-bem='{"link":{}}' role="link" href="mailto:promo_support@yoomoney.ru">promo_support@yoomoney.ru</a></p><p class="paragraph paragraph_indent_xs"><b>7.3.</b> Исключительные права на результаты интеллектуальной деятельности, созданные Участниками и представленные Участниками Организатору в качестве решения заданий, в том числе материалы по проекту, принадлежат Организатору. Направляя заявку на участие в Хакатоне, Участник соглашается, что исключительные права на результаты интеллектуальной деятельности, созданные Участниками/Командами и представленные Участниками/Командами Организатору в качестве решения заданий, будут переданы Организатору. </p><p class="paragraph paragraph_indent_xs"><b>7.4.</b> Организатор вправе использовать результаты интеллектуальной деятельности, созданные Участниками и представленные Участниками Организатору в качестве решения заданий, в том числе (но не ограничиваясь этим) в коммерческих продуктах Организатора и в целях извлечения прибыли.</p><p class="paragraph paragraph_indent_xs"><b>7.5.</b> Организатор вправе производить во время Конкурса фотосъемку, видеозапись, без дополнительного согласования с участниками и выплаты им вознаграждения в маркетинговых, рекламных и информационных целях, в том числе в сочетании указанных объектов с рекламными/информационными текстами, логотипами третьих лиц, включая логотипы Организатора, при размещении рекламных и информационных материалов на сайтах и сервисах Организатора. Данное согласие действует в течение всего срока проведения Конкурса, а также в течение 1 (одного) года после его завершения. </p><p class="paragraph paragraph_indent_xs"><b>7.6.</b> Организатор не возмещает и не компенсирует убытки, издержки и любые иные расходы, которые могут возникнуть у участников Конкурса в связи с участием в нем.</p><p class="paragraph paragraph_indent_xs"><b>7.7.</b> Организатор вправе отказать лицу в участии в Конкурсе в случае несоблюдения Правил, в том числе выявления факта несоответствия лица требованиям Правил, а также при выявлении случаев недобросовестных или противоправных действий его самого или иных лиц в пользу него, благодаря которым соответствующий участник может получить преимущественное положение по отношению к другим участникам Конкурса. </p><p class="paragraph paragraph_indent_xs"><b>7.8.</b> Организатор оставляет за собой право вносить изменения в Правила. Соответствующие изменения размещаются на сайте НКО в виде измененного текста, и совершение Участником конклюдентных действий, связанных с участием в Конкурсе на новых установленных Правилами условиях, признается формой выражения Участником согласия с внесенными в Правила изменениями.</p><p class="paragraph paragraph_indent_xxl paragraph_last_yes"><b>7.9.</b> Все споры и разногласия, которые возникают в связи с организацией и проведением Конкурса, подлежат разрешению путем переговоров. Спорные вопросы, не урегулированные путем переговоров, подлежат разрешению в суде по месту нахождения Организатора.</p></div></div></div><script type="application/ld+json">{"@context":"https://schema.org/","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://yoomoney.ru"},{"@type":"ListItem","position":2,"name":"ЮMoney","item":"https://yoomoney.ru/about"},{"@type":"ListItem","position":3,"name":"Юридическая информация","item":"https://yoomoney.ru/legal"},{"@type":"ListItem","position":4,"name":"Правила проведения конкурса «Хакатон: агентизация платежей с MCP ЮKassa» (далее — Правила)","item":"https://yoomoney.ru/document/xakaton-agentizaciya-platejeie-s-mcp-yookassa"}]}</script></div></div><div class="footer footer_type_external"><div id="footer"><div class="theme-local-82275542-client theme-local-82275542-server"><style id="theme-local-82275542-server">
+.theme-local-82275542-client, .theme-local-82275542-server {
+	
+	--color-bg-page: rgb(245, 245, 250);
+	--color-bg-brand: #702ff4;
+	--color-bg-selection: rgb(244, 244, 251);
+	--color-bg-hover: rgba(2, 2, 34, 0.04);
+	--color-bg-border: rgba(2, 2, 34, 0.1);
+	--color-bg-stripe: rgba(2, 2, 34, 0.04);
+	--color-bg-ghost: rgb(240, 240, 250);
+	--color-bg-default: #fff;
+	--color-bg-tone: rgba(2, 2, 34, 0.5);
+	--color-bg-soft: rgba(255, 255, 255, 0.9);
+	--color-bg-success: #389475;
+	--color-bg-alert: #cf3f3f;
+	--color-bg-warning: #e58600;
+	--color-bg-normal: #6c749d;
+	--color-bg-link: rgba(112, 47, 244, 0.1);
+	--color-typo-brand: #702ff4;
+	--color-typo-primary: #020222;
+	--color-typo-secondary: rgba(2, 2, 34, 0.7);
+	--color-typo-ghost: rgba(2, 2, 34, 0.5);
+	--color-typo-success: #389475;
+	--color-typo-warning: #e58600;
+	--color-typo-alert: #cf3f3f;
+	--color-typo-normal: #6c749d;
+	--color-link: #702ff4;
+	--color-link-external: #702ff4;
+	--color-link-minor: rgb(116, 116, 134);
+	--color-link-hover: rgba(112, 47, 244, 0.8);
+	--color-shadow-layer-1: rgba(2, 2, 34, 0.04);
+	--color-shadow-layer-2: rgba(2, 2, 34, 0.06);
+	--color-shadow-layer-3: rgba(2, 2, 34, 0.08);
+	--color-control-bg-default: rgb(232, 232, 243);
+	--color-control-bg-default-hover: rgb(222, 222, 237);
+	--color-control-bg-default-press: rgb(228, 228, 241);
+	--color-control-bg-default-disable: rgb(235, 235, 244);
+	--color-control-bg-border-default: rgba(2, 2, 34, 0.1);
+	--color-control-bg-border-default-hover: rgba(2, 2, 34, 0.15);
+	--color-control-bg-border-default-press: rgba(2, 2, 34, 0.1);
+	--color-control-bg-border-default-disable: rgba(2, 2, 34, 0.15);
+	--color-control-bg-border-error: #cf3f3f;
+	--color-control-bg-border-error-hover: rgb(188, 47, 47);
+	--color-control-bg-blank: rgb(255, 255, 255);
+	--color-control-bg-blank-hover: rgb(255, 255, 255);
+	--color-control-bg-blank-disable: rgb(235, 235, 244);
+	--color-control-bg-border-blank: rgb(228, 228, 241);
+	--color-control-bg-border-blank-hover: rgb(212, 212, 232);
+	--color-control-bg-border-blank-disable: rgb(228, 228, 241);
+	--color-control-bg-heavy: rgb(112, 47, 244);
+	--color-control-bg-heavy-hover: rgb(112, 47, 244);
+	--color-control-bg-heavy-press: rgb(112, 47, 244);
+	--color-control-bg-border-heavy: rgb(112, 47, 244);
+	--color-control-bg-border-heavy-hover: rgb(112, 47, 244);
+	--color-control-bg-border-heavy-press: rgb(112, 47, 244);
+	--color-control-bg-pseudo: rgb(255, 255, 255);
+	--color-control-bg-pseudo-hover: rgb(235, 235, 244);
+	--color-control-bg-border-pseudo: rgb(189, 189, 219);
+	--color-control-bg-border-pseudo-hover: rgb(189, 189, 219);
+	--color-control-bg-action: #702ff4;
+	--color-control-bg-action-hover: rgb(84, 12, 228);
+	--color-control-bg-action-press: rgb(89, 13, 242);
+	--color-control-bg-master: #020222;
+	--color-control-bg-master-hover: rgb(51, 51, 77);
+	--color-control-bg-master-press: rgb(51, 51, 77);
+	--color-control-bg-passive: #fff;
+	--color-control-bg-progress: #702ff4;
+	--color-control-bg-progress-process: rgb(136, 81, 246);
+	--color-control-bg-master-progress: #020222;
+	--color-control-bg-master-progress-process: rgb(51, 51, 77);
+	--color-control-bg-check: rgb(112, 47, 244);
+	--color-control-bg-check-press: rgb(93, 18, 243);
+	--color-control-bg-check-hover: rgb(99, 27, 243);
+	--color-control-bg-check-disable: rgb(231, 231, 254);
+	--color-control-bg-border-check: rgb(59, 8, 160);
+	--color-control-bg-border-check-press: rgb(9, 9, 159);
+	--color-control-bg-border-check-hover: rgb(9, 9, 159);
+	--color-control-bg-faint: #fff;
+	--color-control-bg-faint-disable: rgb(205, 205, 228);
+	--color-control-bg-focus: rgb(9, 9, 159);
+	--color-control-bg-border-focus: #702ff4;
+	--color-control-bg-border-prism: #702ff4;
+	--color-control-bg-shade: rgb(11, 11, 193);
+	--color-control-bg-link-default: #702ff4;
+	--color-control-bg-link-default-hover: rgb(245, 240, 254);
+	--color-control-bg-border-link-default: #702ff4;
+	--color-control-bg-border-link-default-hover: rgb(255, 255, 255);
+	--color-control-typo-primary: #020222;
+	--color-control-typo-secondary: rgba(2, 2, 34, 0.7);
+	--color-control-typo-vague: #fff;
+	--color-control-typo-ghost: rgba(2, 2, 34, 0.5);
+	--color-control-typo-passive: rgb(255, 255, 255);
+	--color-control-typo-faint: rgb(255, 255, 255);
+	--color-control-typo-disable: rgba(2, 2, 34, 0.4);
+	--color-control-typo-link: #702ff4;
+	--color-control-typo-error: #cf3f3f;
+	--color-control-typo-action: #702ff4;
+
+	
+	--radius-xs: 2px;
+	--radius-s: 4px;
+	--radius-m: 8px;
+	--radius-l: 12px;
+	--radius-xl: 16px;
+	--radius-xxl: 20px;
+	--radius-xxxl: 24px;
+	--radius-xxxxl: 32px;
+	--radius-xxxxxl: 40px;
+
+	
+	--gap: var(--space-m);
+	--col-gap-third: calc(var(--gap) * 0.33);
+	--col-gap-half: calc(var(--gap) * 0.5);
+	--col-gap-two-thirds: calc(var(--gap) * 0.66);
+	--col-gap-full: var(--gap);
+	--col-gap-2x: calc(var(--gap) * 2);
+	--col-gap-3x: calc(var(--gap) * 3);
+	@media screen and (min-width: 737px) {
+		--gap: var(--space-xxl);
+	}
+	@media screen and (min-width: 1024px) {
+		--gap: var(--space-xxxl);
+	}
+	@media screen and (min-width: 1280px) {
+		--gap: var(--space-xxxxl);
+	}
+
+	
+	--shadow-content-default:
+		0 0 2px 0 rgb(0 8 50 / 4%),
+		0 2px 4px 0 rgb(0 8 50 / 4%),
+		0 3px 12px 1px rgb(0 8 50 / 8%);
+	--shadow-content-raise:
+		0 0 8px -4px rgb(0 8 50 / 4%),
+		0 4px 12px -2px rgb(0 8 50 / 4%),
+		0 12px 24px 0 rgb(0 8 50 / 8%);
+	--shadow-cloud-default:
+		0 4px 20px 1px rgb(0 8 50 / 4%),
+		0 8px 24px 2px rgb(0 8 50 / 8%);
+	--shadow-cloud-raise:
+		0 12px 26px -2px rgb(0 8 50 / 4%),
+		0 16px 40px -4px rgb(0 8 50 / 8%);
+	--shadow-modal-default: 0 0 12px 0 rgb(0 8 50 / 16%);
+
+	
+	--size-typo-xxs: 9px;
+	--size-typo-xs: 11px;
+	--size-typo-s: 13px;
+	--size-typo-m: 15px;
+	--size-typo-l: 18px;
+	--size-typo-xl: 20px;
+	--size-typo-xxl: 24px;
+	--size-typo-xxxl: 32px;
+	--size-typo-xxxxl: 40px;
+	--size-typo-xxxxxl: 56px;
+	--size-typo-code-s: 13px;
+	--size-typo-code-m: 15px;
+	--line-height-typo-xxs: 13px;
+	--line-height-typo-xs: 15px;
+	--line-height-typo-s: 18px;
+	--line-height-typo-m: 21px;
+	--line-height-typo-l: 24px;
+	--line-height-typo-xl: 26px;
+	--line-height-typo-xxl: 30px;
+	--line-height-typo-xxxl: 38px;
+	--line-height-typo-xxxxl: 48px;
+	--line-height-typo-xxxxxl: 64px;
+	--line-height-typo-code-s: 20px;
+	--line-height-typo-code-m: 24px;
+	@media all and (max-width: 1023px) {
+		--size-typo-xs: 11px;
+		--size-typo-s: 13px;
+		--size-typo-m: 15px;
+		--size-typo-l: 16px;
+		--size-typo-xl: 18px;
+		--size-typo-xxl: 20px;
+		--size-typo-xxxl: 24px;
+		--size-typo-xxxxl: 32px;
+		--size-typo-xxxxxl: 48px;
+		--size-typo-code-s: 13px;
+		--size-typo-code-m: 15px;
+		--line-height-typo-xs: 15px;
+		--line-height-typo-s: 18px;
+		--line-height-typo-m: 21px;
+		--line-height-typo-l: 22px;
+		--line-height-typo-xl: 24px;
+		--line-height-typo-xxl: 26px;
+		--line-height-typo-xxxl: 30px;
+		--line-height-typo-xxxxl: 38px;
+		--line-height-typo-xxxxxl: 56px;
+		--line-height-typo-code-s: 20px;
+		--line-height-typo-code-m: 24px;
+	}
+
+	
+	--space-xxxs: 2px;
+	--space-xxs: 4px;
+	--space-xs: 8px;
+	--space-s: 12px;
+	--space-m: 16px;
+	--space-l: 20px;
+	--space-xl: 24px;
+	--space-xxl: 32px;
+	--space-xxxl: 40px;
+	--space-xxxxl: 48px;
+	--space-xxxxxl: 72px;
+	--space-xxxxxxl: 96px;
+
+	
+	
+	--accordion-details-size-padding: 8px 20px 16px;
+	--accordion-summary-size-padding: 16px 20px;
+	--accordion-summary-center-icon-margin: 8px;
+
+	
+	--attach-resetIcon-width: 14px;
+	--attach-resetIcon-height: 14px;
+	--attach-fileFormat-spaceRight: 5px;
+	--attach-resetIcon-spaceLeft: 5px;
+	--attach-size-s-holder-spaceLeft: 6px;
+	--attach-size-m-holder-spaceLeft: 8px;
+	--attach-size-l-holder-spaceLeft: 10px;
+	--attach-reset-icon-width: 14px;
+	--attach-reset-icon-height: 14px;
+	--attach-reset-icon-margin-left: 5px;
+	--attach-file-format-margin-right: 5px;
+	--attach-size-s-holder-margin-left: 6px;
+	--attach-size-s-label-font-size: 13px;
+	--attach-size-s-label-line-height: 18px;
+	--attach-size-s-label-font-weight: 400;
+	--attach-size-m-holder-margin-left: 8px;
+	--attach-size-m-label-font-size: 16px;
+	--attach-size-m-label-line-height: 22px;
+	--attach-size-m-label-font-weight: 400;
+	--attach-size-l-holder-margin-left: 10px;
+	--attach-size-l-label-font-size: 18px;
+	--attach-size-l-label-line-height: 25px;
+	--attach-size-l-label-font-weight: 400;
+
+	
+	--autocomplete-indicator-size: 16px;
+	--autocomplete-indicators-gap: 8px;
+	--autocomplete-indicators-padding: 8px;
+	--autocomplete-chips-margin: 4px;
+	--autocomplete-adornment-size: 16px;
+	--autocomplete-adornment-indent-right: 8px;
+	--autocomplete-vertical-padding-size-s: 6px;
+	--autocomplete-vertical-padding-size-m: 7px;
+	--autocomplete-vertical-padding-size-l: 8px;
+	--autocomplete-horizontal-padding-size-s: 11px;
+	--autocomplete-horizontal-padding-size-m: 13px;
+	--autocomplete-horizontal-padding-size-l: 18px;
+	--autocomplete-horizontal-width-adornment-padding-size-s: 8px;
+	--autocomplete-horizontal-width-adornment-padding-size-m: 10px;
+	--autocomplete-horizontal-width-adornment-padding-size-l: 13px;
+	--autocomplete-mobile-option-padding-vertical: 8px;
+	--autocomplete-mobile-textfield-margin-bottom: 8px;
+	--autocomplete-mobile-skeleton-margin-bottom: 12px;
+
+	
+	--avatar-size-xs-size: 32px;
+	--avatar-size-s-size: 40px;
+	--avatar-size-m-size: 60px;
+	--avatar-size-l-size: 80px;
+	--avatar-size-xl-size: 120px;
+	--avatar-size-xs-font-size: 15px;
+	--avatar-size-s-font-size: 18px;
+	--avatar-size-m-font-size: 24px;
+	--avatar-size-l-font-size: 32px;
+	--avatar-size-xl-font-size: 40px;
+
+	
+	--badge-height-standard: 20px;
+	--badge-height-dot: 8px;
+	--badge-border-radius-standard: 10px;
+	--badge-border-radius-dot: 4px;
+	--badge-padding-standard: 0 6px;
+	--badge-padding-dot: 0;
+	--badge-font-size: 12px;
+
+	
+	--button-box-border-width: 2px;
+	--button-box-border-radius: 12px;
+	--button-size-s-indentAll: 0 13px;
+	--button-size-m-indentAll: 0 16px;
+	--button-size-l-indentAll: 0 18px;
+	--button-size-s-height: 36px;
+	--button-size-s-padding: 0 13px;
+	--button-size-s-icon-only-padding: 10px;
+	--button-size-s-icon-margin: 5px;
+	--button-size-s-font-size: 13px;
+	--button-size-s-line-height: 36px;
+	--button-size-s-font-weight: 500;
+	--button-size-s-border-radius: 12px;
+	--button-size-m-height: 42px;
+	--button-size-m-padding: 0 16px;
+	--button-size-m-icon-only-padding: 13px;
+	--button-size-m-icon-margin: 6px;
+	--button-size-m-font-size: 16px;
+	--button-size-m-line-height: 42px;
+	--button-size-m-font-weight: 500;
+	--button-size-m-border-radius: 12px;
+	--button-size-l-height: 48px;
+	--button-size-l-padding: 0 18px;
+	--button-size-l-icon-only-padding: 16px;
+	--button-size-l-icon-margin: 8px;
+	--button-size-l-font-size: 18px;
+	--button-size-l-line-height: 48px;
+	--button-size-l-font-weight: 500;
+	--button-size-l-border-radius: 12px;
+
+	
+	--checkbox-size-s-size: 16px;
+	--checkbox-size-m-size: 18px;
+	--checkbox-size-l-size: 20px;
+	--checkbox-border-width: 3px;
+	--checkbox-label-space-size-s: 5px;
+	--checkbox-label-space-size-m: 6px;
+	--checkbox-label-space-size-l: 7px;
+	--checkbox-label-size-s-min-height: 32px;
+	--checkbox-label-size-m-min-height: 36px;
+	--checkbox-label-size-l-min-height: 42px;
+	--checkbox-label-size-s-font-size: 13px;
+	--checkbox-label-size-s-line-height: 18px;
+	--checkbox-label-size-s-font-weight: 400;
+	--checkbox-label-size-m-font-size: 16px;
+	--checkbox-label-size-m-line-height: 22px;
+	--checkbox-label-size-m-font-weight: 400;
+	--checkbox-label-size-l-font-size: 18px;
+	--checkbox-label-size-l-line-height: 25px;
+	--checkbox-label-size-l-font-weight: 400;
+
+	
+	--checkbox-group-size-s-label-font-size: 13px;
+	--checkbox-group-size-s-label-line-height: 18px;
+	--checkbox-group-size-s-label-margin: 8px;
+	--checkbox-group-size-s-helper-font-size: 13px;
+	--checkbox-group-size-s-helper-line-height: 16px;
+	--checkbox-group-size-s-helper-margin: 8px;
+	--checkbox-group-size-m-label-font-size: 15px;
+	--checkbox-group-size-m-label-line-height: 21px;
+	--checkbox-group-size-m-label-margin: 8px;
+	--checkbox-group-size-m-helper-font-size: 15px;
+	--checkbox-group-size-m-helper-line-height: 21px;
+	--checkbox-group-size-m-helper-margin: 8px;
+	--checkbox-group-size-l-label-font-size: 18px;
+	--checkbox-group-size-l-label-line-height: 24px;
+	--checkbox-group-size-l-label-margin: 8px;
+	--checkbox-group-size-l-helper-font-size: 18px;
+	--checkbox-group-size-l-helper-line-height: 24px;
+	--checkbox-group-size-l-helper-margin: 8px;
+
+	
+	--control-size-xs-height: 28px;
+	--chip-size-xs-height: 28px;
+	--chip-size-xs-padding: 0 11px;
+	--chip-size-xs-font-size: 11px;
+	--chip-size-xs-line-height: 28px;
+	--chip-size-xs-font-weight: 500;
+	--chip-size-xs-border-radius: 100px;
+	--chip-size-xs-with-icon-padding: 8px;
+	--chip-size-xs-deletable-padding: 6px;
+	--chip-size-xs-icon-margin: 4px;
+	--chip-size-xs-delete-icon-margin: 4px;
+	--chip-size-s-height: 32px;
+	--chip-size-s-padding: 0 13px;
+	--chip-size-s-font-size: 13px;
+	--chip-size-s-line-height: 32px;
+	--chip-size-s-font-weight: 500;
+	--chip-size-s-border-radius: 100px;
+	--chip-size-s-with-icon-padding: 10px;
+	--chip-size-s-deletable-padding: 8px;
+	--chip-size-s-icon-margin: 5px;
+	--chip-size-s-delete-icon-margin: 5px;
+	--chip-size-m-height: 36px;
+	--chip-size-m-padding: 0 15px;
+	--chip-size-m-font-size: 16px;
+	--chip-size-m-line-height: 36px;
+	--chip-size-m-font-weight: 500;
+	--chip-size-m-border-radius: 100px;
+	--chip-size-m-with-icon-padding: 12px;
+	--chip-size-m-deletable-padding: 10px;
+	--chip-size-m-icon-margin: 6px;
+	--chip-size-m-delete-icon-margin: 6px;
+
+	
+	--circular-progress-size-xs: 14px;
+	--circular-progress-size-s: 26px;
+	--circular-progress-size-m: 30px;
+	--circular-progress-size-l: 36px;
+	--circular-progress-size-xs-size: 14px;
+	--circular-progress-size-s-size: 26px;
+	--circular-progress-size-m-size: 30px;
+	--circular-progress-size-l-size: 36px;
+
+	
+	--common-card-padding: 24px;
+	--common-card-border-radius: 16px;
+	--common-card-opacity-disabled: 0.4;
+	--common-card-border-width: 2px;
+	--common-card-outline-width: 2px;
+	--common-card-outline-width-hover: 3px;
+	--common-card-outline-width-checked: 3px;
+	--common-card-outline-color-transition: outline-color 0.2 linear;
+
+	
+	--disclosure-details-size-s-padding: 0 0 12px;
+	--disclosure-details-size-m-padding: 4px 0 16px;
+	--disclosure-details-size-l-padding: 4px 0 20px;
+	--disclosure-title-size-s-font-size: 13px;
+	--disclosure-title-size-s-line-height: 18px;
+	--disclosure-title-size-m-font-size: 15px;
+	--disclosure-title-size-m-line-height: 21px;
+	--disclosure-title-size-l-font-size: 18px;
+	--disclosure-title-size-l-line-height: 25px;
+	--disclosure-arrow-color: var(--color-control-typo-secondary);
+	--disclosure-divider-border-width: 1px;
+	--disclosure-divider-color: var(--color-control-bg-border-blank);
+
+	
+	--divider-border-width: thin;
+
+	
+	--form-control-margin-top-normal: 20px;
+	--form-control-margin-bottom-normal: 16px;
+	--form-control-margin-top-dense: 16px;
+	--form-control-margin-bottom-dense: 12px;
+	--form-control-margin-top-sparse: 24px;
+	--form-control-margin-bottom-sparse: 20px;
+	--form-control-size-s-font-size: 13px;
+	--form-control-size-s-line-height: 18px;
+	--form-control-size-m-font-size: 16px;
+	--form-control-size-m-line-height: 22px;
+	--form-control-size-l-font-size: 18px;
+	--form-control-size-l-line-height: 25px;
+
+	
+	--form-control-helper-text-margin-top: 8px;
+	--form-control-helper-text-size-s-font-size: 13px;
+	--form-control-helper-text-size-s-line-height: 18px;
+	--form-control-helper-text-size-s-font-weight: 400;
+	--form-control-helper-text-size-m-font-size: 16px;
+	--form-control-helper-text-size-m-line-height: 22px;
+	--form-control-helper-text-size-m-font-weight: 400;
+	--form-control-helper-text-size-l-font-size: 18px;
+	--form-control-helper-text-size-l-line-height: 25px;
+	--form-control-helper-text-size-l-font-weight: 20px;
+	--form-control-helper-text-size-s-margin-right-contained: 11px;
+	--form-control-helper-text-size-m-margin-right-contained: 13px;
+	--form-control-helper-text-size-l-margin-right-contained: 15px;
+
+	
+	--input-border-radius: 12px;
+	--input-border-width: 3px;
+	--input-size-s-height: 36px;
+	--input-size-s-line-height: 36px;
+	--input-size-s-padding: 0 12px;
+	--input-size-m-height: 42px;
+	--input-size-m-line-height: 42px;
+	--input-size-m-padding: 0 14px;
+	--input-size-l-height: 48px;
+	--input-size-l-line-height: 48px;
+	--input-size-l-padding: 0 18px;
+	--input-end-icon-s-padding: 10px;
+	--input-end-icon-m-padding: 13px;
+	--input-end-icon-l-padding: 16px;
+	--input-helper-text-margin-top: 8px;
+	--input-helper-text-size-s-margin-right: 11px;
+	--input-helper-text-size-m-margin-right: 13px;
+	--input-helper-text-size-l-margin-right: 15px;
+
+	
+	--linear-progress-height: 8px;
+	--linear-progress-border-radius: 4px;
+
+	
+	--menu-size-m-font-size: 15px;
+	--menu-size-m-line-height: 21px;
+	--menu-border-radius: 8px;
+	--menu-size-m-padding-top: 8px;
+	--menu-size-m-padding-bottom: 8px;
+	--menu-size-s-padding-top: 8px;
+	--menu-size-s-padding-bottom: 8px;
+	--menu-size-l-padding-top: 8px;
+	--menu-size-l-padding-bottom: 8px;
+	--menu-divider-size-s-margin-top: 4px;
+	--menu-divider-size-s-margin-bottom: 4px;
+	--menu-divider-size-m-margin-top: 4px;
+	--menu-divider-size-m-margin-bottom: 4px;
+	--menu-divider-size-l-margin-top: 4px;
+	--menu-divider-size-l-margin-bottom: 4px;
+
+	
+	--menu-item-size-s-height: 32px;
+	--menu-item-size-m-height: 36px;
+	--menu-item-size-l-height: 42px;
+	--menu-item-size-s-padding: 8px 16px;
+	--menu-item-size-m-padding: 8px 16px;
+	--menu-item-size-l-padding: 8px 16px;
+	--menu-item-size-s-font-size: 13px;
+	--menu-item-size-m-font-size: 15px;
+	--menu-item-size-l-font-size: 16px;
+	--menu-item-size-s-line-height: 18px;
+	--menu-item-size-m-line-height: 21px;
+	--menu-item-size-l-line-height: 22px;
+	--menu-item-size-s-font-weight: 400;
+	--menu-item-size-m-font-weight: 400;
+	--menu-item-size-l-font-weight: 400;
+	--menu-item-divider-width: 1px;
+	--menu-item-divider-margin-bottom: 5px;
+	--menu-item-divider-padding-bottom: 5px;
+	--menu-item-divider-size-s-margin-bottom: 4px;
+	--menu-item-divider-size-s-padding-bottom: 4px;
+	--menu-item-size-s-start-icon-margin-right: 16px;
+	--menu-item-size-s-end-icon-margin-left: 16px;
+	--menu-item-size-m-start-icon-margin-right: 16px;
+	--menu-item-size-m-end-icon-margin-left: 16px;
+	--menu-item-size-l-start-icon-margin-right: 16px;
+	--menu-item-size-l-end-icon-margin-left: 16px;
+	--menu-item-title-padding-top: 4px;
+	--menu-item-title-padding-bottom: 4px;
+	--menu-item-title-size-s-height: 23px;
+	--menu-item-title-size-m-height: 26px;
+	--menu-item-title-size-l-height: 29px;
+
+	
+	--messagebox-content-spaceAll: 24px;
+	--messagebox-size-s-content-spaceAll: 20px;
+	--messagebox-size-m-content-spaceAll: 24px;
+	--messagebox-size-l-content-spaceAll: 24px;
+	--messagebox-size-border-radius: 12px;
+	--messagebox-view-default-shadow: 0 6px 20px -4px rgb(0 0 0 / 70%);
+	--messagebox-tail-width: 20px;
+	--messagebox-tail-height: 8px;
+	--messagebox-close-width: 16px;
+	--messagebox-close-height: 16px;
+	--messagebox-close-icon-right: 8px;
+	--messagebox-close-icon-top: 8px;
+	--messagebox-boxshadow: 0 6px 20px -4px rgb(0 0 0 / 70%);
+	--messagebox-border-radius: 8px;
+	--messagebox-size-s-content-padding-horizontal: 16px;
+	--messagebox-size-s-content-padding-vertical: 12px;
+	--messagebox-size-s-content-maxWidth: 260px;
+	--messagebox-size-s-content-fontSize: 13px;
+	--messagebox-size-s-content-lineHeight: 18px;
+	--messagebox-size-s-content-fontWeight: 400;
+	--messagebox-size-m-content-padding-horizontal: 20px;
+	--messagebox-size-m-content-padding-vertical: 16px;
+	--messagebox-size-m-content-minWidth: 200px;
+	--messagebox-size-m-content-maxWidth: 280px;
+	--messagebox-size-m-content-fontSize: 15px;
+	--messagebox-size-m-content-lineHeight: 21px;
+	--messagebox-size-m-content-fontWeight: 400;
+	--messagebox-size-l-content-padding-horizontal: 24px;
+	--messagebox-size-l-content-padding-vertical: 20px;
+	--messagebox-size-l-content-maxWidth: 380px;
+	--messagebox-size-l-content-fontSize: 18px;
+	--messagebox-size-l-content-lineHeight: 25px;
+	--messagebox-size-l-content-fontWeight: 400;
+
+	
+	/*
+		@deprecated Используется для MUI TextField
+		TODO: удалить после удаления TextField
+	*/
+	--outlined-input-border-radius: 12px;
+	--outlined-input-border-width: 3px;
+	--outlined-input-size-s-height: 36px;
+	--outlined-input-size-s-line-height: 36px;
+	--outlined-input-size-s-padding: 0 12px;
+	--outlined-input-size-m-height: 42px;
+	--outlined-input-size-m-line-height: 42px;
+	--outlined-input-size-m-padding: 0 14px;
+	--outlined-input-size-l-height: 48px;
+	--outlined-input-size-l-line-height: 48px;
+	--outlined-input-size-l-padding: 0 18px;
+	--outlined-input-size-s-multiline-line-height: 18px;
+	--outlined-input-size-m-multiline-line-height: 22px;
+	--outlined-input-size-l-multiline-line-height: 26px;
+	--outlined-input-size-s-multiline-padding: 8px;
+	--outlined-input-size-m-multiline-padding: 8px;
+	--outlined-input-size-l-multiline-padding: 8px;
+
+	
+	--pickers-paper-border-radius: 12px;
+
+	
+	--radio-size-s-size: 16px;
+	--radio-size-m-size: 18px;
+	--radio-size-l-size: 20px;
+	--radio-border-width: 3px;
+	--radio-label-space-size-s: 5px;
+	--radio-label-space-size-m: 6px;
+	--radio-label-space-size-l: 7px;
+	--radio-label-size-s-min-height: 32px;
+	--radio-label-size-m-min-height: 36px;
+	--radio-label-size-l-min-height: 42px;
+	--radio-label-size-s-font-size: 13px;
+	--radio-label-size-s-line-height: 18px;
+	--radio-label-size-s-font-weight: 400;
+	--radio-label-size-m-font-size: 16px;
+	--radio-label-size-m-line-height: 22px;
+	--radio-label-size-m-font-weight: 400;
+	--radio-label-size-l-font-size: 18px;
+	--radio-label-size-l-line-height: 25px;
+	--radio-label-size-l-font-weight: 400;
+
+	
+	--radio-group-size-s-label-font-size: 13px;
+	--radio-group-size-s-label-line-height: 18px;
+	--radio-group-size-s-label-margin: 8px;
+	--radio-group-size-s-helper-font-size: 13px;
+	--radio-group-size-s-helper-line-height: 16px;
+	--radio-group-size-s-helper-margin: 8px;
+	--radio-group-size-m-label-font-size: 15px;
+	--radio-group-size-m-label-line-height: 21px;
+	--radio-group-size-m-label-margin: 8px;
+	--radio-group-size-m-helper-font-size: 15px;
+	--radio-group-size-m-helper-line-height: 21px;
+	--radio-group-size-m-helper-margin: 8px;
+	--radio-group-size-l-label-font-size: 18px;
+	--radio-group-size-l-label-line-height: 24px;
+	--radio-group-size-l-label-margin: 8px;
+	--radio-group-size-l-helper-font-size: 18px;
+	--radio-group-size-l-helper-line-height: 24px;
+	--radio-group-size-l-helper-margin: 8px;
+
+	
+	--rating-size-s-font-size: 18px;
+	--rating-size-m-font-size: 24px;
+	--rating-size-l-font-size: 30px;
+
+	
+	--select-min-width: 16px;
+	--select-size-s-padding-top: 7px;
+	--select-size-s-padding-right: 8px;
+	--select-size-s-padding-bottom: 7px;
+	--select-size-s-padding-left: 11px;
+	--select-size-s-height: 22px;
+	--select-size-s-line-height: 22px;
+	--select-size-m-padding-top: 7px;
+	--select-size-m-padding-right: 10px;
+	--select-size-m-padding-bottom: 7px;
+	--select-size-m-padding-left: 13px;
+	--select-size-m-height: 28px;
+	--select-size-m-line-height: 28px;
+	--select-size-l-padding-top: 8px;
+	--select-size-l-padding-right: 13px;
+	--select-size-l-padding-bottom: 8px;
+	--select-size-l-padding-left: 18px;
+	--select-size-l-height: 32px;
+	--select-size-l-line-height: 32px;
+	--select-icon-position-top: 0;
+	--select-icon-position-right: 0;
+	--select-size-icon-width: 16px;
+	--select-size-icon-height: 16px;
+	--select-size-s-icon-width: 36px;
+	--select-size-s-icon-height: 36px;
+	--select-size-m-icon-width: 42px;
+	--select-size-m-icon-height: 42px;
+	--select-size-l-icon-width: 48px;
+	--select-size-l-icon-height: 48px;
+
+	
+	--skeleton-border-radius-text: 12px;
+
+	
+	--slider-size-s-mark-label-font-size: 13px;
+	--slider-size-s-mark-label-line-height: 21px;
+	--slider-size-s-mark-label-font-weight: 400;
+	--slider-size-s-value-label-font-size: 13px;
+	--slider-size-s-value-label-line-height: 21px;
+	--slider-size-s-value-label-font-weight: 400;
+	--slider-size-s-value-label-padding: 4px 8px;
+	--slider-size-s-thumb-size: 12px;
+	--slider-size-s-rail-height: 2px;
+	--slider-size-s-rail-border-width: 0;
+	--slider-size-s-track-height: 2px;
+	--slider-size-s-track-border-width: 0;
+	--slider-size-m-mark-label-font-size: 15px;
+	--slider-size-m-mark-label-line-height: 25px;
+	--slider-size-m-mark-label-font-weight: 400;
+	--slider-size-m-value-label-font-size: 15px;
+	--slider-size-m-value-label-line-height: 25px;
+	--slider-size-m-value-label-font-weight: 400;
+	--slider-size-m-value-label-padding: 4px 12px;
+	--slider-size-m-thumb-size: 20px;
+	--slider-size-m-rail-height: 4px;
+	--slider-size-m-rail-border-width: 0;
+	--slider-size-m-track-height: 4px;
+	--slider-size-m-track-border-width: 1px;
+
+	
+	--switch-button-space: 2px;
+	--switch-button-opacity-disabled: 1;
+	--switch-size-s-borderRadius: 8px;
+	--switch-size-s-button-borderRadius: 6px;
+	--switch-size-s-button-width: 12px;
+	--switch-size-s-button-height: 12px;
+	--switch-size-s-button-press-width: 14px;
+	--switch-size-m-borderRadius: 10px;
+	--switch-size-m-button-borderRadius: 8px;
+	--switch-size-m-button-width: 16px;
+	--switch-size-m-button-height: 16px;
+	--switch-size-m-button-press-width: 18px;
+	--switch-size-l-borderRadius: 15px;
+	--switch-size-l-button-borderRadius: 12px;
+	--switch-size-l-button-width: 24px;
+	--switch-size-l-button-height: 24px;
+	--switch-size-l-button-press-width: 26px;
+	--switch-size-l-button-space: 3px;
+	--switch-size-s-border-radius: 8px;
+	--switch-size-m-border-radius: 12px;
+	--switch-size-l-border-radius: 16px;
+	--switch-size-s-width: 28px;
+	--switch-size-m-width: 44px;
+	--switch-size-l-width: 58px;
+	--switch-size-s-height: 16px;
+	--switch-size-m-height: 24px;
+	--switch-size-l-height: 32px;
+	--switch-size-s-thumb-width: 12px;
+	--switch-size-m-thumb-width: 20px;
+	--switch-size-l-thumb-width: 26px;
+	--switch-size-s-thumb-height: 12px;
+	--switch-size-m-thumb-height: 20px;
+	--switch-size-l-thumb-height: 26px;
+	--switch-size-s-thumb-width-active: 14px;
+	--switch-size-m-thumb-width-active: 18px;
+	--switch-size-l-thumb-width-active: 26px;
+	--switch-size-s-thumb-margin: 2px;
+	--switch-size-m-thumb-margin: 2px;
+	--switch-size-l-thumb-margin: 3px;
+	--switch-size-s-thumb-border-radius: 6px;
+	--switch-size-m-thumb-border-radius: 10px;
+	--switch-size-l-thumb-border-radius: 14px;
+	--switch-label-space-size-s: 5px;
+	--switch-label-space-size-m: 6px;
+	--switch-label-space-size-l: 7px;
+	--switch-label-size-s-font-size: 13px;
+	--switch-label-size-m-font-size: 16px;
+	--switch-label-size-l-font-size: 18px;
+	--switch-label-size-s-line-height: 18px;
+	--switch-label-size-m-line-height: 22px;
+	--switch-label-size-l-line-height: 25px;
+	--switch-size-s-min-height: 32px;
+	--switch-size-m-min-height: 36px;
+	--switch-size-l-min-height: 42px;
+
+	
+	--tabs-border-color: var(--color-bg-border);
+	--tabs-indicator-color: var(--color-bg-brand);
+	--tabs-indicator-height: 3px;
+	--tabs-border-height: 1px;
+	--tabs-selected-font-weight: 600;
+	--tabs-size-s-tab-margin: 10px;
+	--tabs-size-s-font-size: 13px;
+	--tabs-size-s-line-height: 18px;
+	--tabs-size-s-font-weight: 500;
+	--tabs-size-m-tab-margin: 10px;
+	--tabs-size-m-font-size: 16px;
+	--tabs-size-m-line-height: 21px;
+	--tabs-size-m-font-weight: 500;
+	--tabs-size-l-tab-margin: 10px;
+	--tabs-size-l-font-size: 18px;
+	--tabs-size-l-line-height: 25px;
+	--tabs-size-l-font-weight: 500;
+
+	
+	--text-list-size-s-font-size: var(--size-typo-s);
+	--text-list-size-s-line-height: var(--line-height-typo-s);
+	--text-list-size-m-font-size: var(--size-typo-m);
+	--text-list-size-m-line-height: var(--line-height-typo-m);
+	--text-list-size-l-font-size: var(--size-typo-l);
+	--text-list-size-l-line-height: var(--line-height-typo-l);
+	--text-list-size-s-marker-width: 20px;
+	--text-list-size-m-marker-width: 24px;
+	--text-list-size-l-marker-width: 28px;
+	--text-list-item-gap: 4px;
+	--text-list-marker-gap: 6px;
+	--text-list-color: var(--color-typo-primary);
+
+	
+	--textarea-border-radius: 12px;
+	--textarea-border-width: 3px;
+	--textarea-size-s-height: 36px;
+	--textarea-size-s-line-height: 18px;
+	--textarea-size-s-padding: 0 12px;
+	--textarea-size-s-multiline-padding: 8px;
+	--textarea-size-m-height: 42px;
+	--textarea-size-m-line-height: 22px;
+	--textarea-size-m-padding: 0 14px;
+	--textarea-size-m-multiline-padding: 8px;
+	--textarea-size-l-height: 48px;
+	--textarea-size-l-line-height: 26px;
+	--textarea-size-l-padding: 0 18px;
+	--textarea-size-l-multiline-padding: 8px;
+	--textarea-helper-text-margin-top: 8px;
+	--textarea-helper-text-size-s-margin-right: 11px;
+	--textarea-helper-text-size-m-margin-right: 13px;
+	--textarea-helper-text-size-l-margin-right: 15px;
+
+	
+	--toggle-button-border-radius: 9px;
+	--toggle-button-margin: 3px;
+	--toggle-button-size-s-height: 30px;
+	--toggle-button-size-m-height: 36px;
+	--toggle-button-size-l-height: 42px;
+	--toggle-button-size-s-padding: 0 13px;
+	--toggle-button-size-m-padding: 0 15px;
+	--toggle-button-size-l-padding: 0 18px;
+	--toggle-button-size-s-font-size: 13px;
+	--toggle-button-size-s-line-height: 18px;
+	--toggle-button-size-s-font-weigth: 500;
+	--toggle-button-size-m-font-size: 16px;
+	--toggle-button-size-m-line-height: 21px;
+	--toggle-button-size-m-font-weigth: 500;
+	--toggle-button-size-l-font-size: 18px;
+	--toggle-button-size-l-line-height: 25px;
+	--toggle-button-size-l-font-weigth: 500;
+
+	
+	--toggle-button-group-border-radius: 12px;
+	--toggle-button-group-not-first-child-margin-left-horizontal: 3px;
+	--toggle-button-group-not-first-child-border-top-left-radius-horizontal: 9px;
+	--toggle-button-group-not-first-child-border-bottom-left-radius-horizontal: 9px;
+	--toggle-button-group-not-last-child-border-top-right-radius-horizontal: 9px;
+	--toggle-button-group-not-last-child-border-bottom-right-radius-horizontal: 9px;
+	--toggle-button-group-not-first-child-margin-top-vertical: 3px;
+	--toggle-button-group-not-first-child-border-top-left-radius-vertical: 9px;
+	--toggle-button-group-not-first-child-border-top-right-radius-vertical: 9px;
+	--toggle-button-group-not-last-child-border-bottom-left-radius-vertical: 9px;
+	--toggle-button-group-not-last-child-border-bottom-right-radius-vertical: 9px;
+
+	
+	--tooltip-color-bg: rgb(0 0 0 / 85%);
+	--tooltip-color-typo: rgb(255 255 255);
+	--tooltip-border-radius: 12px;
+	--tooltip-size-s-line-height: 12px;
+	--tooltip-size-m-line-height: 14px;
+	--tooltip-size-l-line-height: 16px;
+	--tooltip-size-s-content-space-all: 10px;
+	--tooltip-size-m-content-space-all: 11px 10px;
+	--tooltip-size-l-content-space-all: 13px;
+	--tooltip-shadow: 0 10px 20px -5px rgb(0 0 0 / 40%);
+	--tooltip-max-width: 400px;
+	--tooltip-placement-horizontal-margin: 0 0.5em;
+	--tooltip-placement-vertical-margin: 0.5em 0;
+
+	
+	--typography-font-family: inherit;
+	--typography-font-weight-thin: 100;
+	--typography-font-weight-light: 300;
+	--typography-font-weight-regular: 400;
+	--typography-font-weight-medium: 500;
+	--typography-font-weight-bold: 700;
+	--typography-letter-spacing-xs: 0.6px;
+	--typography-letter-spacing-s: 1px;
+	--typography-letter-spacing-m: 2px;
+
+
+}
+	</style><div class="lQ4LSYCB G6jn9eZL MuiBox-root css-0" data-qa="help-center-menu" style="--btn-z-index:32400;--navbar-height:59px"><style data-emotion="css 1sz8bpt">.css-1sz8bpt{box-shadow:0px -1px 5px 0px var(--color-shadow-layer-1),0px 5px 25px -2px var(--color-shadow-layer-2),0px 16px 32px -4px var(--color-shadow-layer-3);}</style><div class="kbpdNsbT MuiBox-root css-1sz8bpt" data-qa="menu"><div data-qa="chat" class="vhVfvteV HxIpRjK4 jtRV0c8O"><svg class="Qarbun6x" width="24" height="24"><path d="M22 7.5c0-2-1.6-3.5-3.5-3.5h-13C3.6 4 2 5.6 2 7.5v6C2 15.4 3.6 17 5.5 17H7v2c0 1.4 1.1 2.5 2.5 2.5.7 0 1.3-.3 1.8-.7L15 17h3.5c1.9 0 3.5-1.6 3.5-3.5v-6zm-2 2.9v3.1c0 .8-.7 1.5-1.5 1.5h-4.3l-4.3 4.3c-.1.1-.2.1-.4.1-.3.1-.5-.1-.5-.4v-4H5.5c-.8 0-1.5-.7-1.5-1.5v-6C4 6.7 4.7 6 5.5 6h13c.8 0 1.5.7 1.5 1.5v2.9z"></path></svg></div></div></div><div class="theme-local-444fac50-client theme-local-444fac50-server"><style id="theme-local-444fac50-server">
+.theme-local-444fac50-client, .theme-local-444fac50-server {
+	--color-bg-page: #607590;
+	--color-bg-brand: #fff;
+	--color-bg-selection: rgba(0, 0, 0, 0.08);
+	--color-bg-hover: rgba(0, 0, 0, 0.04);
+	--color-bg-border: rgba(0, 0, 0, 0.08);
+	--color-bg-stripe: rgba(0, 0, 0, 0.04);
+	--color-bg-ghost: rgba(0, 0, 0, 0.06);
+	--color-bg-default: #607590;
+	--color-bg-tone: rgba(0, 0, 0, 0.9);
+	--color-bg-soft: rgba(96, 117, 144, 0.97);
+	--color-bg-success: #fff;
+	--color-bg-alert: #fff;
+	--color-bg-warning: #fff;
+	--color-bg-normal: #607590;
+	--color-bg-link: #fff;
+	--color-typo-brand: #fff;
+	--color-typo-primary: #fff;
+	--color-typo-secondary: rgba(255, 255, 255, 0.6);
+	--color-typo-ghost: rgba(255, 255, 255, 0.3);
+	--color-typo-success: #fff;
+	--color-typo-warning: #fff;
+	--color-typo-alert: #fff;
+	--color-typo-normal: #607590;
+	--color-link: #fff;
+	--color-link-external: #fff;
+	--color-link-minor: rgb(128, 128, 128);
+	--color-link-hover: rgba(255, 255, 255, 0.8);
+	--color-control-bg-default: rgb(75, 92, 113);
+	--color-control-bg-default-hover: rgb(71, 87, 107);
+	--color-control-bg-default-press: rgb(80, 97, 119);
+	--color-control-bg-default-disable: rgb(86, 104, 129);
+	--color-control-bg-border-default: rgb(75, 92, 113);
+	--color-control-bg-border-default-hover: rgba(0, 0, 0, 0.65);
+	--color-control-bg-border-default-press: rgba(0, 0, 0, 0.7);
+	--color-control-bg-border-default-disable: rgb(128, 128, 128);
+	--color-control-bg-border-error: #fff;
+	--color-control-bg-border-error-hover: rgb(214, 214, 214);
+	--color-control-bg-blank: rgb(75, 92, 113);
+	--color-control-bg-blank-hover: rgb(71, 87, 107);
+	--color-control-bg-blank-disable: rgb(86, 104, 129);
+	--color-control-bg-border-blank: rgb(71, 87, 107);
+	--color-control-bg-border-blank-hover: rgb(71, 87, 107);
+	--color-control-bg-border-blank-disable: rgb(37, 82, 141);
+	--color-control-bg-heavy: rgb(255, 255, 255);
+	--color-control-bg-heavy-hover: rgb(217, 217, 217);
+	--color-control-bg-heavy-press: rgb(204, 204, 204);
+	--color-control-bg-border-heavy: rgb(255, 255, 255);
+	--color-control-bg-border-heavy-hover: rgb(230, 230, 230);
+	--color-control-bg-border-heavy-press: rgb(230, 230, 230);
+	--color-control-bg-pseudo: #607590;
+	--color-control-bg-pseudo-hover: rgb(80, 97, 119);
+	--color-control-bg-border-pseudo: rgb(71, 87, 107);
+	--color-control-bg-action: #fff;
+	--color-control-bg-action-hover: rgb(255, 255, 255);
+	--color-control-bg-action-press: rgb(255, 255, 255);
+	--color-control-bg-master: #fff;
+	--color-control-bg-master-hover: rgb(230, 230, 230);
+	--color-control-bg-master-press: rgb(242, 242, 242);
+	--color-control-bg-passive: #607590;
+	--color-control-bg-progress: #fff;
+	--color-control-bg-progress-process: rgb(242, 242, 242);
+	--color-control-bg-master-progress: rgb(242, 242, 242);
+	--color-control-bg-master-progress-process: rgb(230, 230, 230);
+	--color-control-bg-check: #fff;
+	--color-control-bg-check-press: #fff;
+	--color-control-bg-check-hover: #fff;
+	--color-control-bg-check-disable: #fff;
+	--color-control-bg-border-check: rgb(84, 84, 84);
+	--color-control-bg-border-check-press: rgb(84, 84, 84);
+	--color-control-bg-border-check-hover: rgb(84, 84, 84);
+	--color-control-bg-faint: #607590;
+	--color-control-bg-faint-disable: rgb(188, 197, 210);
+	--color-control-bg-focus: #000;
+	--color-control-bg-border-focus: rgb(0, 131, 224);
+	--color-control-bg-border-prism: #fff;
+	--color-control-bg-shade: rgb(102, 102, 102);
+	--color-control-bg-link-default: #fff;
+	--color-control-bg-link-default-hover: rgba(255, 255, 255, 0.2);
+	--color-control-bg-border-link-default: #fff;
+	--color-control-bg-border-link-default-hover: #fff;
+	--color-control-typo-primary: #fff;
+	--color-control-typo-secondary: rgba(255, 255, 255, 0.6);
+	--color-control-typo-vague: #607590;
+	--color-control-typo-ghost: rgba(255, 255, 255, 0.3);
+	--color-control-typo-passive: #607590;
+	--color-control-typo-faint: #607590;
+	--color-control-typo-disable: rgb(153, 153, 153);
+	--color-control-typo-link: #fff;
+	--color-control-typo-error: #fff;
+	--color-control-typo-action: rgb(255, 255, 255);
+}
+	</style></div><style data-emotion="css 1tqg0zz">.css-1tqg0zz{background-color:var(--color-bg-default);}</style><div class="MuiBox-root css-1tqg0zz" data-qa="footer"><div data-qa="container" style="padding-top:0;padding-bottom:0;--container-max-width:1200px" class="tyX90oKw"><div class="K8nefYH4"><style data-emotion="css 1pd2dn1">.css-1pd2dn1{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:baseline;-webkit-box-align:baseline;-ms-flex-align:baseline;align-items:baseline;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-box-flex-wrap:wrap-reverse;-webkit-flex-wrap:wrap-reverse;-ms-flex-wrap:wrap-reverse;flex-wrap:wrap-reverse;margin-bottom:32px;}</style><div class="MuiBox-root css-1pd2dn1"><style data-emotion="css mlseai">.css-mlseai{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-pack:start;-ms-flex-pack:start;-webkit-justify-content:flex-start;justify-content:flex-start;-webkit-box-flex-wrap:wrap;-webkit-flex-wrap:wrap;-ms-flex-wrap:wrap;flex-wrap:wrap;}</style><div class="MuiBox-root css-mlseai" data-qa="footer-menu"><style data-emotion="css 1my4e12">.css-1my4e12{margin-right:20px;margin-top:8px;}</style><div class="MuiBox-root css-1my4e12"><style data-emotion="css utaxek">.css-utaxek{-webkit-text-decoration:none;text-decoration:none;text-decoration-color:currentColor;color:var(--color-typo-secondary);}@media (hover: hover){.css-utaxek:hover{opacity:0.8;}}@media (hover: none){.css-utaxek:active{opacity:0.8;}}</style><style data-emotion="css 171hvko">.css-171hvko{margin:0;font-size:var(--size-typo-s);line-height:var(--line-height-typo-s);color:#1976d2;font-size:var(--size-typo-s);line-height:var(--line-height-typo-s);-webkit-text-decoration:none;text-decoration:none;text-decoration-color:currentColor;color:var(--color-typo-secondary);}@media (hover: hover){.css-171hvko:hover{opacity:0.8;}}@media (hover: none){.css-171hvko:active{opacity:0.8;}}</style><a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-171hvko" href="https://yoomoney.ru/docs/wallet?click_footer=apiwallet" data-qa="footer-api">API ЮMoney</a></div><div class="MuiBox-root css-1my4e12"><a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-171hvko" href="https://donate.stream/yoostream?click_footer=yustream" data-qa="footer-yooStream">ЮСтрим</a></div><div class="MuiBox-root css-1my4e12"><a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-171hvko" href="https://yoomoney.ru/page?id=536344&amp;click_footer=zashchita_pokupatelya" data-qa="footer-buyerProtection">Защита покупателя</a></div><div class="MuiBox-root css-1my4e12"><a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-171hvko" href="https://yoomoney.ru/security?click_footer=bezopasnost_v_internete" data-qa="footer-security">Безопасность в интернете</a></div><div class="MuiBox-root css-1my4e12"><a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-171hvko" href="https://yoomoney.ru/legal?click_footer=yuridicheskaya_informaciya" data-qa="footer-legal">Юридическая информация</a></div><div class="MuiBox-root css-1my4e12"><a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-171hvko" href="https://yoomoney.ru/site-map?click_footer=karta_sajta" data-qa="footer-siteMap">Карта сайта</a></div><div class="MuiBox-root css-1my4e12"><a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-171hvko" href="https://yoomoney.ru/prodengi?click_footer=about_money" data-qa="footer-aboutMoney">Про деньги</a></div></div><style data-emotion="css 18kdj6r">.css-18kdj6r{-webkit-text-decoration:none;text-decoration:none;text-decoration-color:currentColor;color:var(--color-typo-primary);}@media (hover: hover){.css-18kdj6r:hover{opacity:0.8;}}@media (hover: none){.css-18kdj6r:active{opacity:0.8;}}</style><style data-emotion="css 16lcvnk">.css-16lcvnk{margin:0;font-size:var(--size-typo-s);line-height:var(--line-height-typo-s);color:#1976d2;font-size:var(--size-typo-s);line-height:var(--line-height-typo-s);font-weight:700;-webkit-text-decoration:none;text-decoration:none;text-decoration-color:currentColor;color:var(--color-typo-primary);}@media (hover: hover){.css-16lcvnk:hover{opacity:0.8;}}@media (hover: none){.css-16lcvnk:active{opacity:0.8;}}</style><a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-16lcvnk" href="https://promo.yoomoney.ru/app?click_footer=promo_app" data-qa="footer-app">Мобильное приложение</a></div><div class="HqAoLACj"><style data-emotion="css 2imjyh">.css-2imjyh{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-flex-wrap:wrap;-webkit-flex-wrap:wrap;-ms-flex-wrap:wrap;flex-wrap:wrap;}</style><div class="MuiBox-root css-2imjyh" data-qa="footer-sub-menu"><style data-emotion="css 12l3fd2">.css-12l3fd2{margin-right:20px;margin-top:16px;}</style><div class="MuiBox-root css-12l3fd2"><style data-emotion="css 9ocgj4">.css-9ocgj4{margin:0;font-size:var(--size-typo-m);line-height:var(--line-height-typo-m);color:#1976d2;font-size:var(--size-typo-m);line-height:var(--line-height-typo-m);font-weight:700;-webkit-text-decoration:none;text-decoration:none;text-decoration-color:currentColor;color:var(--color-typo-primary);}@media (hover: hover){.css-9ocgj4:hover{opacity:0.8;}}@media (hover: none){.css-9ocgj4:active{opacity:0.8;}}</style><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone css-9ocgj4" href="tel:+74951978686" data-qa="contact-phone">+7 495 197-86-86</a></div><div class="MuiBox-root css-12l3fd2"><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone css-9ocgj4" href="https://yoomoney.ru/help" target="_self" data-qa="footer-submenu-help">Помощь</a></div><div class="MuiBox-root css-12l3fd2"><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone css-9ocgj4" href="https://yoomoney.ru/contacts" target="_self" data-qa="footer-submenu-contacts">Контакты</a></div><div class="MuiBox-root css-12l3fd2"><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone css-9ocgj4" href="https://jobs.yoomoney.ru/" target="_blank" rel="noreferrer" data-qa="footer-submenu-job">Вакансии</a></div><div class="MuiBox-root css-12l3fd2"><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone css-9ocgj4" href="https://yookassa.ru/" target="_blank" rel="noreferrer" data-qa="footer-submenu-kassa">ЮKassa для бизнеса</a></div><div class="MuiBox-root css-12l3fd2"><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone css-9ocgj4" href="https://yoomoney.ru/digital-goods/5197" target="_self" data-qa="footer-submenu-steam">Пополнение Steam</a></div><div class="MuiBox-root css-12l3fd2"><a class="MuiTypography-root MuiTypography-bodyM MuiLink-root MuiLink-underlineNone css-9ocgj4" href="https://yoomoney.ru/digital-goods" target="_self" data-qa="footer-submenu-digitalGoods">Подписки, игры, программы</a></div></div><style data-emotion="css wmawy3">.css-wmawy3{margin-top:24px;}</style><div class="MuiBox-root css-wmawy3"><div class="qTOQMrcD" data-qa="social-icons"><style data-emotion="css 1ra4ukb">.css-1ra4ukb{text-align:center;-webkit-flex:0 0 auto;-ms-flex:0 0 auto;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:rgba(0, 0, 0, 0.54);-webkit-transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;font-size:var(--size-typo-m);color:unset;padding:0;}.css-1ra4ukb.Mui-disabled{background-color:transparent;color:rgba(0, 0, 0, 0.26);}.css-1ra4ukb.MuiIconButton-loading{color:transparent;}@media (hover: hover){.css-1ra4ukb:hover{background-color:transparent;opacity:90%;}}@media (pointer){.css-1ra4ukb:active{background-color:transparent;opacity:90%;}}.css-1ra4ukb.Mui-disabled{background-color:transparent;color:var(--color-typo-disable);opacity:50%;}.css-1ra4ukb.MuiIconButton-round{overflow:clip;}</style><style data-emotion="css o92afn">.css-o92afn{display:-webkit-inline-box;display:-webkit-inline-flex;display:-ms-inline-flexbox;display:inline-flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0;border:0;margin:0;border-radius:0;padding:0;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;-webkit-text-decoration:none;text-decoration:none;color:inherit;text-align:center;-webkit-flex:0 0 auto;-ms-flex:0 0 auto;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:rgba(0, 0, 0, 0.54);-webkit-transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;font-size:var(--size-typo-m);color:unset;padding:0;}.css-o92afn::-moz-focus-inner{border-style:none;}.css-o92afn.Mui-disabled{pointer-events:none;cursor:default;}@media print{.css-o92afn{-webkit-print-color-adjust:exact;color-adjust:exact;}}.css-o92afn.Mui-disabled{background-color:transparent;color:rgba(0, 0, 0, 0.26);}.css-o92afn.MuiIconButton-loading{color:transparent;}@media (hover: hover){.css-o92afn:hover{background-color:transparent;opacity:90%;}}@media (pointer){.css-o92afn:active{background-color:transparent;opacity:90%;}}.css-o92afn.Mui-disabled{background-color:transparent;color:var(--color-typo-disable);opacity:50%;}.css-o92afn.MuiIconButton-round{overflow:clip;}</style><a class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-o92afn" tabindex="0" data-qa="icon-button" href="https://vk.com/yoomoney" target="_blank" rel="noopener" aria-label="vk"><span class="MuiIconButton-loadingWrapper" style="display:contents"><style data-emotion="css 1dya3jy">.css-1dya3jy{display:none;position:absolute;visibility:visible;top:50%;left:50%;-webkit-transform:translate(-50%, -50%);-moz-transform:translate(-50%, -50%);-ms-transform:translate(-50%, -50%);transform:translate(-50%, -50%);color:rgba(0, 0, 0, 0.26);}</style><span class="MuiIconButton-loadingIndicator css-1dya3jy"></span></span><svg color="primary" fill="var(--color-typo-primary)" clip-path="" class="yyJ5LoHN" style="width:24px;height:24px" data-qa="icon"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M2.54648 2.54648C1 4.09295 1 6.58195 1 11.56V12.44C1 17.418 1 19.907 2.54648 21.4535C4.09295 23 6.58195 23 11.56 23H12.44C17.418 23 19.907 23 21.4535 21.4535C23 19.907 23 17.418 23 12.44V11.56C23 6.58195 23 4.09295 21.4535 2.54648C19.907 1 17.418 1 12.44 1H11.56C6.58195 1 4.09295 1 2.54648 2.54648ZM4.7125 7.69171C4.83167 13.4117 7.69162 16.8492 12.7058 16.8492H12.99V13.5767C14.8325 13.76 16.2257 15.1075 16.7849 16.8492H19.3883C18.6733 14.2459 16.7941 12.8067 15.6207 12.2567C16.7941 11.5784 18.4441 9.92838 18.8382 7.69171H16.4732C15.9599 9.50671 14.4384 11.1567 12.99 11.3125V7.69171H10.625V14.035C9.15829 13.6684 7.30667 11.89 7.22417 7.69171H4.7125Z"></path></g></svg></a><a class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-o92afn" tabindex="0" data-qa="icon-button" href="https://max.ru/yoomoney" target="_blank" rel="noopener" aria-label="max"><span class="MuiIconButton-loadingWrapper" style="display:contents"><span class="MuiIconButton-loadingIndicator css-1dya3jy"></span></span><svg color="primary" fill="var(--color-typo-primary)" clip-path="" class="yyJ5LoHN" style="width:24px;height:24px" data-qa="icon"><g><path d="M12.1813 1C18.2472 1 23.0039 5.93931 23.0039 12.0317C23.0039 18.1241 18.0961 22.9434 12.2395 22.9434C10.1609 22.9434 9.15391 22.6496 7.53162 21.4965C7.41991 21.4175 7.26728 21.4381 7.17286 21.5392C5.92507 22.8755 2.72928 23.8138 2.58295 21.9893C2.58295 18.8081 1 16.742 1 11.9717C1 5.70871 6.11546 1 12.1813 1ZM12.3513 6.42898C9.47333 6.27735 7.22637 8.2834 6.73071 11.4204C6.32002 14.0188 7.04698 17.1859 7.6701 17.3454C7.93445 17.4133 8.56856 16.9252 9.03117 16.4877C9.11772 16.4056 9.24989 16.3913 9.35059 16.4545C10.0713 16.8968 10.8863 17.2285 11.7848 17.2759C14.7399 17.4307 17.3582 15.1087 17.514 12.1423C17.6682 9.17585 15.3063 6.58221 12.3513 6.42741V6.42898Z"></path></g></svg></a><a class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-o92afn" tabindex="0" data-qa="icon-button" href="https://ok.ru/yoomoney" target="_blank" rel="noopener" aria-label="ok"><span class="MuiIconButton-loadingWrapper" style="display:contents"><span class="MuiIconButton-loadingIndicator css-1dya3jy"></span></span><svg color="primary" fill="var(--color-typo-primary)" clip-path="" class="yyJ5LoHN" style="width:24px;height:24px" data-qa="icon"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M11.9857 5.025C13.2067 5.025 14.1997 5.983 14.1997 7.161C14.1997 8.339 13.2067 9.298 11.9857 9.298C10.7657 9.298 9.77268 8.338 9.77268 7.161C9.77268 5.983 10.7667 5.025 11.9857 5.025ZM11.9857 12.321C14.9357 12.321 17.3327 10.007 17.3327 7.161C17.3327 4.315 14.9357 2 11.9857 2C9.03768 2 6.63968 4.315 6.63968 7.161C6.63968 10.007 9.03768 12.321 11.9857 12.321ZM14.1627 16.534C15.2588 16.2936 16.3078 15.8743 17.2677 15.293C17.9997 14.847 18.2197 13.913 17.7587 13.207C17.2987 12.5 16.3317 12.287 15.5987 12.732C14.5115 13.3842 13.2675 13.7287 11.9997 13.7287C10.7319 13.7287 9.48787 13.3842 8.40068 12.732C7.66768 12.287 6.70068 12.5 6.24068 13.207C6.13138 13.3748 6.05722 13.563 6.02269 13.7603C5.98815 13.9576 5.99396 14.1598 6.03976 14.3547C6.08555 14.5497 6.17039 14.7334 6.28914 14.8946C6.40789 15.0559 6.5581 15.1914 6.73068 15.293C7.69072 15.8737 8.73971 16.2927 9.83568 16.533L6.84668 19.42C6.70188 19.5579 6.5866 19.7237 6.50782 19.9075C6.42905 20.0912 6.38843 20.2891 6.38843 20.489C6.38843 20.6889 6.42905 20.8868 6.50782 21.0705C6.5866 21.2543 6.70188 21.4201 6.84668 21.558C7.15368 21.853 7.55368 22.001 7.95468 22.001C8.35568 22.001 8.75668 21.853 9.06268 21.558L11.9997 18.722L14.9397 21.557C15.5497 22.147 16.5417 22.147 17.1527 21.557C17.2977 21.4193 17.4133 21.2535 17.4922 21.0697C17.5711 20.8859 17.6118 20.688 17.6118 20.488C17.6118 20.288 17.5711 20.0901 17.4922 19.9063C17.4133 19.7225 17.2977 19.5567 17.1527 19.419L14.1637 16.534"></path></g></svg></a><a class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-o92afn" tabindex="0" data-qa="icon-button" href="https://t.me/yoomoneynews" target="_blank" rel="noopener" aria-label="telegram"><span class="MuiIconButton-loadingWrapper" style="display:contents"><span class="MuiIconButton-loadingIndicator css-1dya3jy"></span></span><svg color="primary" fill="var(--color-typo-primary)" clip-path="" class="yyJ5LoHN" style="width:24px;height:24px" data-qa="icon"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12ZM12.3945 9.12071C11.3246 9.56573 9.18625 10.4868 5.97953 11.8839C5.4588 12.091 5.18603 12.2936 5.16119 12.4916C5.11923 12.8264 5.53844 12.9582 6.10931 13.1377C6.18696 13.1621 6.26742 13.1874 6.3499 13.2143C6.91154 13.3968 7.66705 13.6104 8.0598 13.6189C8.41607 13.6266 8.81371 13.4797 9.25271 13.1783C12.2489 11.1558 13.7955 10.1335 13.8926 10.1115C13.9611 10.0959 14.056 10.0764 14.1203 10.1336C14.1846 10.1907 14.1783 10.299 14.1715 10.328C14.13 10.5051 12.4844 12.035 11.6328 12.8267C11.3673 13.0735 11.179 13.2486 11.1405 13.2885C11.0543 13.3781 10.9664 13.4628 10.8819 13.5443C10.3602 14.0473 9.96888 14.4245 10.9036 15.0404C11.3528 15.3364 11.7122 15.5812 12.0708 15.8254C12.4624 16.0921 12.853 16.3581 13.3584 16.6894C13.4872 16.7738 13.6102 16.8615 13.7299 16.9469C14.1857 17.2718 14.5951 17.5637 15.101 17.5171C15.3949 17.4901 15.6985 17.2137 15.8527 16.3894C16.2172 14.4412 16.9335 10.2203 17.099 8.48092C17.1135 8.32853 17.0953 8.1335 17.0806 8.04789C17.0659 7.96227 17.0353 7.84029 16.924 7.74999C16.7923 7.64305 16.5888 7.6205 16.4978 7.62203C16.0841 7.62939 15.4493 7.85011 12.3945 9.12071Z"></path></g></svg></a><a class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-o92afn" tabindex="0" data-qa="icon-button" href="https://zen.yandex.ru/yoomoney" target="_blank" rel="noopener" aria-label="zen"><span class="MuiIconButton-loadingWrapper" style="display:contents"><span class="MuiIconButton-loadingIndicator css-1dya3jy"></span></span><svg color="primary" fill="var(--color-typo-primary)" clip-path="" class="yyJ5LoHN" style="width:24px;height:24px" data-qa="icon"><g><path d="M1 11.7773C5.525 11.7253 8.05762 11.4291 9.74335 9.74335C11.4291 8.05762 11.7253 5.525 11.7773 1C5.87779 1.11711 1.11711 5.87779 1 11.7773Z"></path><path d="M12.4343 1.00621C12.4865 5.52731 12.7832 8.05839 14.4682 9.74335C16.1274 11.4026 18.6072 11.7156 22.9999 11.7746C22.8828 5.94707 18.2348 1.23138 12.4343 1.00621Z"></path><path d="M22.9937 12.437C18.6049 12.4962 16.1267 12.8097 14.4682 14.4682C12.8097 16.1267 12.4962 18.6049 12.437 22.9937C18.1658 22.7699 22.7699 18.1658 22.9937 12.437Z"></path><path d="M11.7747 22.9999C11.7156 18.6072 11.4026 16.1274 9.74335 14.4682C8.05839 12.7832 5.52731 12.4865 1.00621 12.4343C1.23138 18.2348 5.94709 22.8829 11.7747 22.9999Z"></path></g></svg></a><a class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-o92afn" tabindex="0" data-qa="icon-button" href="https://vc.ru/yoomoney" target="_blank" rel="noopener" aria-label="vc"><span class="MuiIconButton-loadingWrapper" style="display:contents"><span class="MuiIconButton-loadingIndicator css-1dya3jy"></span></span><svg color="primary" fill="var(--color-typo-primary)" clip-path="" class="yyJ5LoHN" style="width:24px;height:24px" data-qa="icon"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23ZM14.2025 17.7586C14.5086 17.98 14.8787 18.0985 15.2518 18.113C15.7568 18.1327 16.2671 17.9618 16.6312 17.5979C16.7699 17.4593 16.8839 17.3027 16.9794 17.1327L16.9836 17.1244C16.9904 17.1113 16.9999 17.0928 17.0132 17.0808C17.0568 17.3667 17.1438 17.9539 17.1438 17.9539H18.6V17.0849H17.8953L17.8618 12.643H15.958V13.5427H16.8999V15.6561C16.9 16.0866 16.7533 16.5105 16.4443 16.8207C16.1246 17.1418 15.7409 17.3006 15.2796 17.2416C14.5598 17.1497 14.3732 16.4275 14.3732 15.8132V12.6428H12.5997C12.5912 12.6911 12.5931 13.51 12.6025 13.544H13.4108V15.9277C13.4108 16.6338 13.5989 17.3219 14.2025 17.7586ZM5.40025 17.041L6.32065 17.0403C6.32755 17.0403 6.34091 17.0419 6.34091 17.0419L6.3432 17.9681H5.4L5.40025 17.041ZM18.2531 10.4457L17.5305 9.90021C17.521 9.91128 17.5136 9.91947 17.5067 9.92786C16.7513 10.8264 15.3461 10.903 14.5811 9.96304C13.9567 9.19581 14.0549 7.98303 14.762 7.29889C15.0676 7.00332 15.4366 6.84064 15.8617 6.80233C16.0321 6.78687 16.2023 6.79523 16.372 6.81612C16.644 6.84945 16.9265 6.95043 17.163 7.08829L17.171 8.01423H18.0845L18.0821 7.29567L18.0848 6.70583C18.0865 6.68289 18.0794 6.66689 18.0598 6.65306C18.0241 6.628 17.9903 6.60092 17.9564 6.57369C17.7704 6.42392 17.5649 6.30669 17.3444 6.2144C16.232 5.74884 14.9045 5.88345 14.0183 6.73499C13.3175 7.40843 12.9985 8.45444 13.2358 9.39492C13.6614 11.0817 15.6912 12.0594 17.2831 11.2647C17.6664 11.0733 17.9789 10.7992 18.2404 10.4656C18.2433 10.4619 18.2458 10.4577 18.2488 10.4527L18.2531 10.4457ZM7.84415 6.97463H6.90201L6.89693 6.08036L8.58454 6.07618L9.93403 10.0561L11.3605 6.0748H12.943V6.97438H12.0586L10.3525 11.4855H9.48079L7.84415 6.97463ZM8.18234 17.0845H7.29413V17.9502L11.436 17.9497V17.0998H9.13087C9.13087 17.0998 9.13184 15.7087 9.12994 15.0419C9.1293 14.9279 9.14334 14.8141 9.17172 14.7036C9.26384 14.3462 9.43907 14.0373 9.72326 13.7944C9.98067 13.5745 10.2801 13.4568 10.6219 13.4485C10.6368 13.4482 10.6594 13.4485 10.6594 13.4485L10.6554 14.2536H11.5638L11.5595 12.6226H11.5314C11.4612 12.6227 11.3911 12.6225 11.321 12.6223C11.1501 12.6219 10.9793 12.6214 10.8084 12.6242C10.7056 12.6257 10.603 12.6345 10.5015 12.6505C10.0852 12.7168 9.728 12.8999 9.42715 13.1909C9.28537 13.3279 9.16546 13.4822 9.06273 13.6496C9.06134 13.6518 9.06007 13.6543 9.05876 13.6567C9.05323 13.6673 9.04719 13.6787 9.03008 13.6844C9.00833 13.3349 8.96942 12.6433 8.96942 12.6433H7.29451V13.4646H8.18234V17.0845Z"></path></g></svg></a></div></div></div><style data-emotion="css 15wi527">.css-15wi527{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:16px;margin-top:32px;}</style><div class="MuiBox-root css-15wi527"><style data-emotion="css 12hxhao">.css-12hxhao{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;gap:24px;}</style><div class="MuiBox-root css-12hxhao"><button data-qa="lang-switch" type="button" class="zWuXD9eX"><svg color="brand" fill="var(--color-typo-brand)" clip-path="" class="yyJ5LoHN" style="width:24px;height:24px"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M3.22302 10C3.07706 10.6432 3 11.3126 3 12C3 12.6874 3.07706 13.3568 3.22302 14H7.10199C7.03575 13.3698 7 12.7037 7 12C7 11.2934 7.03604 10.6278 7.10288 10H3.22302ZM3.93552 8H7.44301C7.92238 5.99183 8.72986 4.48981 9.55818 3.33519C7.09244 4.02865 5.05552 5.74629 3.93552 8ZM14.5327 3.36128C15.34 4.51432 16.1061 6.02966 16.5647 8H20.0645C18.9583 5.77404 16.9576 4.07104 14.5327 3.36128ZM20.777 10H16.898C16.9643 10.6302 17 11.2963 17 12C17 12.7066 16.964 13.3722 16.8971 14H20.777C20.9229 13.3568 21 12.6874 21 12C21 11.3126 20.9229 10.6432 20.777 10ZM20.0645 16H16.557C16.0776 18.0082 15.2701 19.5102 14.4418 20.6648C16.9076 19.9714 18.9445 18.2537 20.0645 16ZM9.46728 20.6387C8.65996 19.4857 7.89388 17.9703 7.43535 16H3.93552C5.04173 18.226 7.04241 19.929 9.46728 20.6387ZM9.49744 16C10.0842 18.1644 11.091 19.6107 11.9662 20.561C12.873 19.5317 13.895 18.1281 14.4913 16H9.49744ZM14.8843 14C14.9586 13.3851 15 12.72 15 12C15 11.2844 14.9591 10.6188 14.8856 10H9.1157C9.04141 10.6149 9 11.28 9 12C9 12.7156 9.0409 13.3812 9.11444 14H14.8843ZM9.50874 8H14.5026C13.9158 5.83563 12.909 4.38932 12.0338 3.439C11.127 4.46828 10.105 5.87189 9.50874 8ZM1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12Z"></path></g></svg><style data-emotion="css 1qltzd6">.css-1qltzd6{margin:0;font-size:var(--size-typo-m);line-height:var(--line-height-typo-m);font-size:var(--size-typo-m);line-height:var(--line-height-typo-m);color:var(--color-typo-primary);}</style><span class="MuiTypography-root MuiTypography-bodyM css-1qltzd6">Русский</span></button><style data-emotion="css olmyle">.css-olmyle .MuiPaper-root{border-radius:var(--menu-border-radius);box-shadow:0px -1px 4px 0px var(--color-shadow-layer-1),0px 4px 16px -2px var(--color-shadow-layer-2),0px 12px 24px -4px var(--color-shadow-layer-3);background-color:var(--color-control-bg-blank);}</style><style data-emotion="css clcn16">.css-clcn16 .MuiPaper-root{border-radius:var(--menu-border-radius);box-shadow:0px -1px 4px 0px var(--color-shadow-layer-1),0px 4px 16px -2px var(--color-shadow-layer-2),0px 12px 24px -4px var(--color-shadow-layer-3);background-color:var(--color-control-bg-blank);}</style><style data-emotion="css 1se05zr">.css-1se05zr{margin:0;font-size:var(--size-typo-s);line-height:var(--line-height-typo-s);font-size:var(--size-typo-s);line-height:var(--line-height-typo-s);color:var(--color-typo-primary);}</style><span class="MuiTypography-root MuiTypography-bodyS css-1se05zr" data-qa="copyright">© 2026 ООО НКО «<style data-emotion="css 1s6nzm">.css-1s6nzm{margin:0;font-size:var(--size-typo-s);line-height:var(--line-height-typo-s);color:#1976d2;font-size:var(--size-typo-s);line-height:var(--line-height-typo-s);-webkit-text-decoration:none;text-decoration:none;text-decoration-color:currentColor;color:var(--color-typo-primary);}@media (hover: hover){.css-1s6nzm:hover{opacity:0.8;}}@media (hover: none){.css-1s6nzm:active{opacity:0.8;}}</style><a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-1s6nzm" href="https://yoomoney.ru/about">ЮМани</a>». Лицензия Банка России № 3510‑К. На информационном ресурсе применяются <a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-171hvko" href="https://yoomoney.ru/document/pravila-primeneniya-rekomendatelnix-texnologiie-na-saiete-yoomoney" data-qa="copyright-recommendation-technologies">рекомендательные технологии</a></span></div><a class="MuiTypography-root MuiTypography-bodyS MuiLink-root MuiLink-underlineNone css-171hvko" href="https://yoomoney.ru/page?id=527708" data-qa="footer-confidential">Политика конфиденциальности</a></div></div></div></div></div></div></div><script src="https://static.yoomoney.ru/files-front/libs/lodash/4.17.21/lodash.min.js" nonce="ta4TlIAG49YcXgTjatKVug=="></script><script src="https://static.yoomoney.ru/files-front/libs/babel-polyfill.min.js" nonce="ta4TlIAG49YcXgTjatKVug=="></script><div class="navigation-timing i-bem" data-bem='{"navigation-timing":{"urlPath":"/document/","platform":"desktop"}}'></div><script src="https://static.yoomoney.ru/makeupd/_/DhbMGPVdHtxssV9YHqEj_PCeP5I.js" nonce="ta4TlIAG49YcXgTjatKVug=="></script><script src="https://static.yoomoney.ru/makeupd/_/xiz7MXQrpNkRu9mAWK8_sXZw1aM.js" nonce="ta4TlIAG49YcXgTjatKVug=="></script><script src="https://static.yoomoney.ru/makeupd/_/c2mwb0HyMcFxJs_K1Rua_hG3qgQ.js" nonce="ta4TlIAG49YcXgTjatKVug=="></script><i class="stat-scripts i-bem" data-bem='{"stat-scripts":["yametrics","ga"]}'><noscript><div><img src="//mc.yandex.ru/watch/152220" style="position:absolute; left:-9999px;" alt="" /><img src="//mc.yandex.ru/watch/62147710" style="position:absolute; left:-9999px;" alt="" /><img src="//mc.yandex.ru/watch/47149527" style="position:absolute; left:-9999px;" alt="" /><img src="//mc.yandex.ru/watch/47149503" style="position:absolute; left:-9999px;" alt="" /><img src="//mc.yandex.ru/watch/47097183" style="position:absolute; left:-9999px;" alt="" /></div></noscript><div class="stat-scripts__ga"></div></i><script nonce="ta4TlIAG49YcXgTjatKVug==">window.__layoutData__ = ({"experiments":{},"secretKey":"dd807f6e9077e962003ff7a2e4e0b51fdaba6c51:1796461816914","platform":{"isBrowser":false,"isMobile":false,"isTablet":false,"BrowserName":"","BrowserVersion":"","SameSiteSupport":false,"SameSiteNoneSupport":true,"isRobot":true},"counters":{"yametrics":[152220,62147710,47149527,45374142],"vkPixel":"VK-RTRG-1032781-eXdJD","vkPixelSmm":"VK-RTRG-1192084-6ykob","mail":"3226222","vkcounter":["3226222"],"adriverPixel":226546},"chatWidgetConnectionSettings":{"socket":{"url":"wss://ccomni-gate.yoomoney.ru/client-socket"},"history":{"url":"https://ccomni-ds.yoomoney.ru/client-history/search"},"attachments":{"url":"https://ccomni-ds.yoomoney.ru/client-attachment/upload"},"unreadCounter":{"url":"https://ccomni-ds.yoomoney.ru/client-message/get-unread-counter"},"appearance":{"businessType":"wallet"}},"contactPhone":"+7 495 197-86-86","menu":[{"name":"myOperations","isActive":false},{"name":"services","isActive":false},{"name":"transfers","isActive":false},{"name":"bankCards","isActive":false}],"menuActiveItem":null,"marketingPixelsAllowedUrls":{"vkPixel":["/"],"mail":["/","/digital-goods","/digital-goods/games","/spending-points","/promo","/catalogue","/payments/internal/success","/transfer/process/success","/yoovillage/promo","/cards/promo","/cards/plastic","/cards/virtual"],"vkSmm":["/","/digital-goods","/digital-goods/games","/spending-points","/promo","/catalogue","/payments/internal/success","/transfer/process/success","/yoovillage/promo","/cards/promo","/cards/plastic","/cards/virtual"],"vkCounter":["/digital-goods","/digital-goods/games","/spending-points","/promo","/catalogue","/cards/promo","/cards/plastic","/cards/virtual"],"vkCounterSuccess":["/payments/internal/success","/transfer/process/success"],"adriverPixel":["/digital-goods","digital-goods/games","/spending-points","/promo","/yoovillage/promo","/cards/promo","/cards/plastic","/cards/virtual"],"adriverPixelSuccess":["/payments/internal/success","/transfer/process/success"]},"pushNotifications":{"serviceWorkerScriptUrl":"/service-worker.js"},"user":{"uid":null,"accountId":null,"baasPartnerId":null,"accountStatus":"anonymous","balance":0,"isSumVisible":true,"userName":null,"avatarId":null,"avatarSource":null,"phone":"","maskedPhone":"","maskedEmail":"","isGdprAccepted":false},"referralProgramEnabled":true,"isDevelopment":false,"modalManager":{"currentPriorityNumber":0,"isModalSpaceFree":true},"staticParams":{"layoutName":"portal","withoutMenu":true},"publicUrlPath":"https://static.yoomoney.ru/layout-service-portal/","authHost":"https://yoomoney.ru/yooid/","appUrls":{"lk":"https://yookassa.ru","kassa":"https://yookassa.ru","makeupd":"https://yoomoney.ru","avatar":"https://yoomoney.ru","default":"https://yoomoney.ru","static":"https://static.yoomoney.ru"},"language":"ru","layoutName":"portal"})</script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal//portal.ru.8dc502ab907b200e67198ee9aa56efa0.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/portal.ab2c2767.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/290.3974a5b6.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/970.ab88c5aa.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/800.6c5ddea8.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/420.8166ac88.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/838.1894dd32.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/822.7545a173.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/334.c99d8629.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/509.186aed88.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/880.8b1d7b99.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/144.6a998743.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/778.eddbacd4.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/454.41a849b7.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/150.bc935d8c.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/198.97b44398.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/996.d7478512.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/796.81864569.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/100.57b2353c.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/799.83aba455.js" crossorigin="anonymous"></script><script nonce="ta4TlIAG49YcXgTjatKVug==" src="https://static.yoomoney.ru/layout-service-portal/./async/66.6eb675e6.js" crossorigin="anonymous"></script></body></html>
