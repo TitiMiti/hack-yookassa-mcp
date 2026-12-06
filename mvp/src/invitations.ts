@@ -50,8 +50,9 @@ export function invitationTurn(previous: ClubInvitation | undefined, input: stri
   if (!invitation.city) return { invitation, handoff: false, reply: 'Спасибо! В какой клуб хотите прийти — в Москве или Ростове-на-Дону?' };
   if (!invitation.guests) return { invitation, handoff: false, reply: 'Пригласительный нужен на одного или на двоих?' };
   invitation.status = 'ready';
+  const programmeUrl = invitation.city === 'Москва' ? 'https://jazzesse.ru/#afisha' : 'https://essedon.ru/';
   return {
     invitation, handoff: true,
-    reply: `Заявка на пригласительный ${invitation.guests === 2 ? 'на двоих' : 'на одного'} записана. Город: ${invitation.city}. Сотрудник клуба свяжется с вами по указанному контакту, чтобы выбрать концерт и оформить приглашение.`,
+    reply: `Заявка на пригласительный ${invitation.guests === 2 ? 'на двоих' : 'на одного'} записана. Город: ${invitation.city}. Сотрудник клуба свяжется с вами по указанному контакту, чтобы выбрать концерт и оформить приглашение.\n\nА пока можете изучить нашу программу и выбрать, что вам по душе:\n${programmeUrl}`,
   };
 }

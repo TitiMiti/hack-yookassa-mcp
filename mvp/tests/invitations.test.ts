@@ -17,12 +17,16 @@ test('secret phrase collects contact, city and two guests before handing off', (
     status: 'ready', contact: { kind: 'email', value: 'guest@example.test' }, city: 'Ростов-на-Дону', guests: 2,
   });
   assert.match(guests.reply, /свяжется с вами/);
+  assert.ok(guests.reply.includes('https://essedon.ru/'));
+  assert.ok(!guests.reply.includes('jazzesse.ru'));
 });
 
 test('all details in the trigger message complete the flow immediately', () => {
   const result = invitationTurn(undefined, 'Я хочу в клуб. Москва, один, guest@example.test')!;
   assert.equal(result.handoff, true);
   assert.equal(result.invitation?.guests, 1);
+  assert.ok(result.reply.includes('https://jazzesse.ru/#afisha'));
+  assert.ok(!result.reply.includes('https://essedon.ru/'));
 });
 
 test('phone is normalized and its digits are never treated as number of guests', () => {
