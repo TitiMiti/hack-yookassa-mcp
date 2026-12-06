@@ -5,6 +5,8 @@
 Пользователь подтвердил прохождение Pre-check. Код приложения пока не добавлен; материалы проработки собраны в `planning/`, чтобы отделить их от будущей реализации.
 
 - [Материалы и источники](planning/README.md).
+- [Второй этап: MVP — документация и будущий код](mvp/README.md).
+- [Актуальное ТЗ второго этапа и очередность MVP](mvp/docs/spec/README.md).
 - [Концепция системы и содержание](planning/docs/system-concept.md).
 - [Отправленная заявка](planning/submission/precheck-submitted.md).
 - [Подготовка финала и критерии оценки](planning/docs/final-preparation.md).
