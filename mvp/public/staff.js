@@ -10,7 +10,7 @@ async function refresh() {
   if (!key) return;
   try {
     const d = await api('overview'); error.textContent = '';
-    document.querySelector('#stats').textContent = `Обращений: ${d.cases.length} · Вызовов LLM: ${d.usage.calls} · Расход с резервами: ${(d.usage.cost_kop / 100).toFixed(2)} ₽ · ESSE: ${d.integrations.esse} (${d.integrations.bookings} броней) · MCP: ${d.integrations.mcp} · LLM: ${d.integrations.llm.state} (${d.integrations.llm.httpStatus}) · ${d.model}`;
+    document.querySelector('#stats').textContent = `Обращений: ${d.cases.length} · Вызовов LLM: ${d.usage.calls} · Расход с резервами: ${(d.usage.cost_kop / 100).toFixed(2)} ₽ · ESSE: ${d.integrations.esse} (${d.integrations.bookings} броней) · MCP: ${d.integrations.mcp} · LLM: ${d.integrations.llm.state} (${d.integrations.llm.httpStatus}) · Очередь: ${(d.queue ?? []).map(q => q.status+': '+q.n).join(', ')} · ${d.model}`;
     const list = document.querySelector('#cases'); list.replaceChildren();
     for (const c of d.cases) {
       const b = el('div', '', 'case' + (selected === c.id ? ' selected' : '')); b.tabIndex = 0;
@@ -28,11 +28,17 @@ async function show(id) {
       const b = el('button', label); b.onclick = async () => { try { await api('cases/' + id + '/mode', { mode }); await refresh(); await show(id); } catch (e) { error.textContent = e.message; } }; buttons.append(b);
     }
     root.append(buttons, el('h3', 'Переписка'));
+    if (d.case?.chat_url) {
+      const link = el('a','Открыть диалог в Chatwoot ↗'); link.href = d.case.chat_url; link.target = '_blank'; link.rel = 'noopener'; root.append(link);
+    }
     for (const m of d.messages) root.append(el('p', ({ user: 'Клиент', assistant: 'Бот', staff: 'Сотрудник' }[m.role] || m.role) + ': ' + m.content));
     const text = el('textarea', ''); text.placeholder = 'Ответить клиенту после захвата диалога'; text.maxLength = 2000; text.setAttribute('aria-label', 'Ответ сотрудника');
     const send = el('button', 'Отправить'); send.onclick = async () => { if (!text.value.trim()) return; send.disabled = true; try { await api('cases/' + id + '/reply', { text: text.value.trim(), client_id: crypto.randomUUID() }); await show(id); } catch (e) { error.textContent = e.message; send.disabled = false; } };
-    root.append(text, send, el('h3', 'Заявки и проверенные факты'));
+    if (d.case?.channel !== 'chatwoot') root.append(text, send);
+    root.append(el('h3', 'Заявки и проверенные факты'));
     for (const r of d.requests) root.append(el('pre', JSON.stringify({ type: r.type, status: r.status, result: r.result }, null, 2)));
+    root.append(el('h3','Операции'));
+    for (const o of d.operations ?? []) root.append(el('pre',JSON.stringify({kind:o.kind,status:o.status,result:o.result},null,2)));
     root.append(el('h3', 'Журнал'));
     for (const a of d.audit_log) root.append(el('pre', `${a.created_at} ${a.action}\n${JSON.stringify(a.detail)}`));
     root.append(el('h3', 'Вызовы модели'));

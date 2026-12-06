@@ -1,5 +1,7 @@
 # Фундамент MVP · 06.12.2026
 
+Это отчёт первого среза. Текущее состояние и заменённые компоненты описаны в [«Заказ и Chatwoot»](orders-chatwoot.md).
+
 Стенд: https://ai-support.essedon.ru. Панель сотрудника: https://ai-support.essedon.ru/staff.
 
 Исходная точка: актуальный `origin/main`, `85fd140`. Ветка `main` занята основной рабочей копией; её файлы не менялись. Реализация в отдельном Happy worktree `tehran`, ветка `worktree/ai-support-mvp` от этого коммита.

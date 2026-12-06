@@ -1,0 +1,87 @@
+# Run with an ABSOLUTE CHATWOOT_ENV_FILE path: Compose resolves env_file relative
+# to this file, whereas --env-file is resolved from the invoking directory.
+# Prepare once before rails/sidekiq: docker compose ... run --rm rails bundle exec rails db:chatwoot_prepare
+# Bootstrap: docker compose ... run --rm rails bundle exec rails runner /app/chatwoot-bootstrap.rb
+name: esse-support-chatwoot
+
+x-chatwoot: &chatwoot
+  image: chatwoot/chatwoot:v4.20.3@sha256:5d9970738a40d8142898a063900f037786220ffb8cb73c2beef30b7751f16c7359
+  env_file:
+    - ${CHATWOOT_ENV_FILE:?Set CHATWOOT_ENV_FILE to the absolute Chatwoot env file path}
+  environment:
+    NODE_ENV: production
+    RAILS_ENV: production
+    INSTALLATION_ENV: docker
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: '5432'
+    POSTGRES_DATABASE: chatwoot
+    POSTGRES_USERNAME: postgres
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in --env-file}
+    REDIS_URL: redis://redis:6379
+    REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in --env-file}
+    ENABLE_ACCOUNT_SIGNUP: 'false'
+    RAILS_LOG_TO_STDOUT: 'true'
+    BOOTSTRAP_OUTPUT: /app/storage/bootstrap.json
+  volumes:
+    - storage_data:/app/storage
+    - ./chatwoot-bootstrap.rb:/app/chatwoot-bootstrap.rb:ro
+    - ./chatwoot-agent-guard.rb:/app/config/initializers/esse_support_agent_guard.rb:ro
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  rails:
+    <<: *chatwoot
+    mem_limit: 2g
+    ports:
+      - '127.0.0.1:3482:3000'
+    entrypoint: docker/entrypoints/rails.sh
+    command: ['bundle', 'exec', 'rails', 's', '-p', '3000', '-b', '0.0.0.0']
+
+  sidekiq:
+    <<: *chatwoot
+    mem_limit: 1536m
+    command: ['bundle', 'exec', 'sidekiq', '-C', 'config/sidekiq.yml']
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    mem_limit: 512m
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: chatwoot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in --env-file}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d chatwoot']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    mem_limit: 128m
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in --env-file}
+    command:
+      - sh
+      - -c
+      - exec redis-server --requirepass "$$REDIS_PASSWORD" --maxmemory 96mb --maxmemory-policy noeviction --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  storage_data:
+  postgres_data:
+  redis_data:
