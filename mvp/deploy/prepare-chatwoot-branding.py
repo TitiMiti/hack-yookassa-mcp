@@ -23,6 +23,10 @@ for name, source in templates.items():
     if stylesheet not in layout:
         layout = layout.replace('</head>', f'  {stylesheet}\n  </head>')
     if name == 'chatwoot-widget.html.erb':
+        attribution = "disableBranding: <%= @web_widget.inbox.account.feature_enabled?('disable_branding') %>,"
+        if layout.count(attribution) != 1:
+            raise SystemExit('Unexpected widget branding flag in pinned Chatwoot template')
+        layout = layout.replace(attribution, 'disableBranding: true,')
         scripts = '<script src="/brand/topics.js" defer></script>\n    <script src="/brand/widget-topics.js" defer></script>'
         layout = layout.replace('</head>', f'  {scripts}\n  </head>')
     prepared[name] = layout
