@@ -59,12 +59,12 @@ ActiveRecord::Base.transaction do
     raise 'Existing ESSE Website inbox is not a WebWidget' unless inbox.channel.is_a?(Channel::WebWidget)
     channel = inbox.channel
   else
-    channel = Channel::WebWidget.new(account: account, website_url: 'https://ai-support.essedon.ru', widget_color: '#111111')
+    channel = Channel::WebWidget.new(account: account, website_url: 'https://ai-support.essedon.ru', widget_color: '#773b32')
     channel.save!
     inbox = account.inboxes.create!(name: 'ESSE Website', channel: channel)
   end
   # Do not request email continuity: this stand must not send email to contacts.
-  channel.update!(website_url: 'https://ai-support.essedon.ru', widget_color: '#111111', continuity_via_email: false,
+  channel.update!(website_url: 'https://ai-support.essedon.ru', widget_color: '#773b32', continuity_via_email: false,
                   welcome_title: 'Помощник ЭССЕ', welcome_tagline: 'Поможем с билетами и оплатой')
   inbox.update!(name: 'Поддержка ЭССЕ', enable_auto_assignment: false, greeting_enabled: false,
                 enable_email_collect: false, csat_survey_enabled: false)

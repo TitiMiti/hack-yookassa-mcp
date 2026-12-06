@@ -3,7 +3,7 @@
 ActiveRecord::Base.transaction do
   inbox = Inbox.find_by!(name: 'Поддержка ЭССЕ')
   raise 'Expected a website inbox' unless inbox.channel.is_a?(Channel::WebWidget)
-  inbox.channel.update!(widget_color: '#111111')
+  inbox.channel.update!(widget_color: '#773b32')
   {
     'INSTALLATION_NAME' => 'ЭССЕ · Поддержка',
     'LOGO' => '/brand/esse-logo-dark.svg',
