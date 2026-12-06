@@ -3,11 +3,27 @@ import { db, audit } from './db.js';
 import { lookupOrder, verifyOrder, resendTickets, resendNeutral } from './gateways.js';
 import { agentTurn } from './llm.js';
 import { registerSearches, redactHistory, resolveSearch, type CaseContext } from './conversation.js';
+import { invitationTurn } from './invitations.js';
 export { llmStatus } from './llm.js';
 
 const handoffText = 'Передал ваше обращение сотруднику клуба. Он продолжит в этом чате. История сохранена, повторять ничего не нужно.';
 export async function processMessage(caseId: string, text: string, options: { messageId: string; expectedVersion: number }) {
   const row = (await db.query('SELECT context FROM cases WHERE id=$1', [caseId])).rows[0];
+  const invitation = invitationTurn((row.context as CaseContext).club_invitation, text);
+  if (invitation) {
+    const updated = { ...row.context, club_invitation: invitation.invitation };
+    await db.query('UPDATE cases SET context=$2 WHERE id=$1', [caseId, updated]);
+    if (invitation.handoff) {
+      const requestId = randomUUID();
+      const saved = await db.query(`INSERT INTO requests(id,case_id,type,status,dedup_key,result)
+        VALUES($1,$2,'club_invitation','human_review','club_invitation',$3)
+        ON CONFLICT(case_id,dedup_key) DO UPDATE SET result=EXCLUDED.result RETURNING id`,
+      [requestId, caseId, { reason: 'presentation_invitation', ...invitation.invitation }]);
+      await audit(caseId, 'club_invitation.requested', { request_id: saved.rows[0].id });
+      return { reply: invitation.reply, handoff: true, requestId: saved.rows[0].id };
+    }
+    return { reply: invitation.reply, handoff: false };
+  }
   const registered = registerSearches(row.context as CaseContext, text);
   let context = registered.context;
   const saveContext = () => db.query('UPDATE cases SET context=$2 WHERE id=$1', [caseId,context]);

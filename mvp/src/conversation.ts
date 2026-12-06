@@ -1,8 +1,9 @@
 import { createHmac } from 'node:crypto';
 import { normalizeContact, safeModelText } from './policy.js';
+import type { ClubInvitation } from './invitations.js';
 
 export type SearchRef = { ref: string; hash: string; kind: 'email' | 'phone' | 'code' | 'payment' };
-export type CaseContext = { searches?: SearchRef[]; event_hint?: string; event_date?: string; last_order_ref?: string; off_topic_count?: number; previous?: Array<any> };
+export type CaseContext = { searches?: SearchRef[]; event_hint?: string; event_date?: string; last_order_ref?: string; off_topic_count?: number; previous?: Array<any>; club_invitation?: ClubInvitation };
 // Match each identifier as a unit, before treating six digits inside it as a booking code.
 const identifiers = /[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\b|\+?\d[\d ()-]{8,}\d|\b\d{6}\b/gi;
 export function searchHash(value: string) {
