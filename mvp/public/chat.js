@@ -12,12 +12,12 @@ function bubble(role, text) {
 async function load() {
   try {
     const r = await fetch('/api/session'); if (!r.ok) throw Error(); const s = await r.json();
-    document.querySelector('#mode').textContent = s.mode === 'human' ? 'Заявка в очереди сотрудника' : 'Тестовый помощник · GigaChat';
+    document.querySelector('#mode').textContent = s.mode === 'human' ? 'Заявка в очереди сотрудника' : 'Помощник по билетам';
     const serialized = JSON.stringify(s.messages);
     if (serialized !== last) {
       last = serialized; const nearBottom = thread.scrollHeight - thread.scrollTop - thread.clientHeight < 100;
       thread.replaceChildren();
-      bubble('assistant', 'Здравствуйте! Помогу с билетами ЭССЕ. Что случилось? На этом стенде используйте только тестовые заказы DEVY.');
+      bubble('assistant', 'Здравствуйте! Помогу с билетами ЭССЕ. Что случилось?');
       for (const m of s.messages) bubble(m.role, m.content);
       if (nearBottom || busy) thread.scrollTop = thread.scrollHeight;
     }
