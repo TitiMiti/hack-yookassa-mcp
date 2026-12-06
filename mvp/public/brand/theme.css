@@ -1,0 +1,32 @@
+@import url('/brand/fonts.css');
+:root { font-family: Jeko, sans-serif; color: #171717; background: #fff; --accent: #111; --muted: #666; --line: #dedede; }
+body, input, textarea, button, select { font-family: Jeko, sans-serif; }
+.brand { background: #000; padding: 8px 14px; }
+.brand img { display: block; width: 108px; height: 70px; object-fit: contain; }
+h1 { font-family: Jeko, sans-serif; font-weight: 500; letter-spacing: -2px; }
+.eyebrow { font-size: 11px; }
+.lead { color: #5c5c5c; }
+aside, .stats { background: #f3f3f3; border-color: #dedede; }
+aside p, .case p { color: #666; }
+.dot, .online { background: #333; }
+.footnote, .chat-bottom, footer { color: #666; }
+.chat { background: #fff; border-color: #dedede; box-shadow: 0 12px 40px #00000008; }
+.chat-head { border-color: #e8e8e8; }
+.avatar { background: #000 url('/brand/esse-logo.svg') center / 40px 36px no-repeat; border-radius: 6px; width: 48px; height: 48px; font-size: 0; }
+.bubble { background: #f1f1f1; }
+.bubble.user { background: #111; color: #fff; }
+.bubble.staff { background: #eaeaea; border-color: #333; }
+.bubble small { color: #666; }
+.bubble.user small { color: #d1d1d1; }
+.suggestions button { border-color: #d6d6d6; color: #444; }
+form#chat-form { border-color: #d6d6d6; }
+.staff-page input, .staff-page button { background: #fff; border-color: #ccc; font-size: 14px; }
+.case:hover, .case.selected { background: #ededed; }
+.details { background: #fafafa; border: 1px solid var(--line); }
+.details pre { background: #eee; font-family: Jeko, sans-serif; }
+.error { color: #171717; font-weight: 600; }
+@media (max-width: 650px) {
+  .brand { padding: 5px 10px; }
+  .brand img { width: 85px; height: 55px; }
+  h1 { line-height: 1.12; }
+}
