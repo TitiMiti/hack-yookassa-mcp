@@ -1,0 +1,16 @@
+[Unit]
+Description=ESSE AI support test MVP
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/var/lib/happy-agent/stands/esse-ai-support/current
+EnvironmentFile=/var/lib/happy-agent/stands/esse-ai-support/app.env
+ExecStart=/opt/node22/bin/node --import tsx mvp/src/server.ts
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target
