@@ -1,6 +1,6 @@
 ai-support.essedon.ru {
     encode zstd gzip
-    @support path / /staff /healthz /style.css /chat.js /staff.js /api/session /api/messages /api/widget-config /api/staff/* /hooks/chatwoot
+    @support path / /staff /healthz /style.css /chat.js /staff.js /brand/* /api/session /api/messages /api/widget-config /api/staff/* /hooks/chatwoot
     handle @support {
         reverse_proxy 127.0.0.1:3481
     }

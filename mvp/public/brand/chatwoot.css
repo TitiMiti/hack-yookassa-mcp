@@ -1,0 +1,12 @@
+@import url('/brand/fonts.css');
+
+/* Chatwoot v4.20.3: retain the UI's semantic states while rendering in grayscale. */
+html { filter: grayscale(1); }
+body, input, textarea, button, select,
+#app, #app *:not(svg):not(path):not(code):not(pre) {
+  font-family: Jeko, sans-serif !important;
+}
+:root {
+  --font-sans: Jeko, sans-serif;
+  --font-family: Jeko, sans-serif;
+}

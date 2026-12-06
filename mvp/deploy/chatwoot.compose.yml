@@ -26,6 +26,9 @@ x-chatwoot: &chatwoot
     - storage_data:/app/storage
     - ./chatwoot-bootstrap.rb:/app/chatwoot-bootstrap.rb:ro
     - ./chatwoot-agent-guard.rb:/app/config/initializers/esse_support_agent_guard.rb:ro
+    - ./chatwoot-vueapp.html.erb:/app/app/views/layouts/vueapp.html.erb:ro
+    - ./chatwoot-widget.html.erb:/app/app/views/widgets/show.html.erb:ro
+    - ./chatwoot-branding.rb:/app/chatwoot-branding.rb:ro
   depends_on:
     postgres:
       condition: service_healthy

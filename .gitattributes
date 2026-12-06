@@ -1,0 +1,3 @@
+# GitHub treats the conventional mvp/ directory as documentation by default.
+mvp/** linguist-documentation=false
+planning/docs/sources/** linguist-vendored=true
