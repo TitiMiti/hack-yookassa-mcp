@@ -19,6 +19,7 @@ aside p, .case p { color: #666; }
 .bubble small { color: #666; }
 .bubble.user small { color: #d1d1d1; }
 .suggestions button { border-color: #d6d6d6; color: #444; }
+.suggestions button[data-topic] { padding: 11px 14px; border-radius: 8px; font-size: 13px; }
 form#chat-form { border-color: #d6d6d6; }
 .staff-page input, .staff-page button { background: #fff; border-color: #ccc; font-size: 14px; }
 .case:hover, .case.selected { background: #ededed; }

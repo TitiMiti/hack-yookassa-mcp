@@ -22,6 +22,9 @@ for name, source in templates.items():
         raise SystemExit(f'Unexpected {source}: expected exactly one </head>')
     if stylesheet not in layout:
         layout = layout.replace('</head>', f'  {stylesheet}\n  </head>')
+    if name == 'chatwoot-widget.html.erb':
+        scripts = '<script src="/brand/topics.js" defer></script>\n    <script src="/brand/widget-topics.js" defer></script>'
+        layout = layout.replace('</head>', f'  {scripts}\n  </head>')
     prepared[name] = layout
 for name, layout in prepared.items():
     pathlib.Path(name).write_text(layout)

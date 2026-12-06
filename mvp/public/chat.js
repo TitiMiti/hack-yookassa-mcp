@@ -36,7 +36,20 @@ form.addEventListener('submit', async e => {
   await load(); busy = false; send.disabled = false; input.focus();
 });
 input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
-for (const b of document.querySelectorAll('[data-text]')) b.addEventListener('click', () => { input.value = b.dataset.text; form.requestSubmit(); });
+function renderTopics(select) {
+  const suggestions = document.querySelector('.suggestions');
+  suggestions.replaceChildren();
+  for (const topic of window.ESSE_SUPPORT_TOPICS) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = topic.label; button.dataset.topic = topic.id;
+    button.addEventListener('click', () => select(topic));
+    suggestions.append(button);
+  }
+}
+renderTopics(topic => {
+  if (!input.value.trim() && topic.message) { input.value = topic.message; form.requestSubmit(); }
+  else input.focus();
+});
 async function initialize() {
   try {
     const r = await fetch('/api/widget-config');
@@ -45,14 +58,36 @@ async function initialize() {
       form.hidden = true;
       form.style.display = 'none';
       document.querySelector('.chat-bottom').hidden = true;
-      document.querySelector('.suggestions').replaceChildren();
-      bubble('assistant','Здравствуйте! Помогу с билетами ЭССЕ. Начните разговор — переписка сохранится, и при необходимости сотрудник подключится здесь же.');
+      bubble('assistant','Здравствуйте! Помогу с билетами ЭССЕ. Выберите тему или напишите свой вопрос. Если потребуется, подключим сотрудника.');
+      let pendingTopic = null, widgetReady = false;
+      const widgetOrigin = new URL(config.baseUrl).origin;
+      function sendTopic() {
+        const frame = document.querySelector('#chatwoot_live_chat_widget');
+        if (widgetReady && pendingTopic && frame?.contentWindow) {
+          frame.contentWindow.postMessage({ type: 'esse:support-topic', topic: pendingTopic }, widgetOrigin);
+          pendingTopic = null;
+        }
+      }
+      window.addEventListener('message', event => {
+        const frame = document.querySelector('#chatwoot_live_chat_widget');
+        if (event.origin !== widgetOrigin || event.source !== frame?.contentWindow) return;
+        if (event.data?.type === 'esse:support-ready') { widgetReady = true; sendTopic(); }
+      });
+      renderTopics(topic => {
+        pendingTopic = topic.id;
+        window.$chatwoot?.toggle('open');
+        sendTopic();
+      });
+      const buttons = [...document.querySelectorAll('.suggestions button')];
+      buttons.forEach(button => { button.disabled = true; });
       const open = document.createElement('button');
       open.textContent = 'Начать разговор'; open.className = 'open-chat'; open.disabled = true;
       document.querySelector('.suggestions').append(open);
       open.addEventListener('click',() => window.$chatwoot?.toggle('open'));
       window.chatwootSettings = { hideMessageBubble:true,locale:'ru',position:'right',useBrowserLanguage:false };
-      window.addEventListener('chatwoot:ready',() => { open.disabled = false; });
+      window.addEventListener('chatwoot:ready',() => {
+        open.disabled = false; buttons.forEach(button => { button.disabled = false; });
+      });
       const sdk = document.createElement('script'); sdk.src = config.baseUrl + '/packs/js/sdk.js'; sdk.async = true;
       sdk.onload = () => window.chatwootSDK.run({websiteToken:config.websiteToken,baseUrl:config.baseUrl});
       sdk.onerror = () => { open.textContent = 'Не удалось открыть чат. Обновите страницу.'; };
