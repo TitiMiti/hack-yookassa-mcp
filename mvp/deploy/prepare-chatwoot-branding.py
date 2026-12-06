@@ -6,9 +6,10 @@ Run in chatwoot-config before applying compose. No credentials are read.
 import pathlib
 import subprocess
 
-container = 'esse-support-chatwoot-rails-1'
+image = 'chatwoot/chatwoot:v4.20.3@sha256:7c26463b42d999ece5449ebc6a8e66375a0eb1b007bd980a4ec468e9245388a0'
 layout = subprocess.check_output(
-    ['docker', 'exec', container, 'cat', '/app/app/views/layouts/vueapp.html.erb'],
+    ['docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'cat',
+     image, '/app/app/views/layouts/vueapp.html.erb'],
     text=True,
 )
 stylesheet = '<link rel="stylesheet" href="/brand/chatwoot.css">'
