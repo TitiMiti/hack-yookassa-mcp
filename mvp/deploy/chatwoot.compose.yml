@@ -5,7 +5,7 @@
 name: esse-support-chatwoot
 
 x-chatwoot: &chatwoot
-  image: chatwoot/chatwoot:v4.20.3@sha256:5d9970738a40d8142898a063900f037786220ffb8cb73c2beef30b7751f16c7359
+  image: chatwoot/chatwoot:v4.20.3@sha256:7c26463b42d999ece5449ebc6a8e66375a0eb1b007bd980a4ec468e9245388a0
   env_file:
     - ${CHATWOOT_ENV_FILE:?Set CHATWOOT_ENV_FILE to the absolute Chatwoot env file path}
   environment:
