@@ -23,14 +23,14 @@ Jeko (400/500/600/700) и векторный логотип скопирован
    `python3 prepare-chatwoot-branding.py`. Генератор берёт шаблон из
    закреплённого образа в одноразовом контейнере без сети, добавляет CSS
    и сохраняет локальную копию. Он работает и до первого запуска Chatwoot.
-5. Добавить два новых bind mount из `chatwoot.compose.yml` в действующий
+5. Добавить три новых bind mount из `chatwoot.compose.yml` в действующий
    compose, сохранив все остальные настройки. Пересоздать только rails
    штатным compose с прежним env-файлом. Sidekiq и базы не перезапускать.
 6. Выполнить `chatwoot-branding.rb` через rails runner в контейнере rails.
 7. Проверить `/`, `/staff`, `/app/login`, открытие виджета, загрузку Jeko
    внутри iframe и `/healthz`. Проверить сайт с виджетом devy.essedon.ru.
 
-Откат: восстановить public и Caddy, убрать два новых mount из compose,
+Откат: восстановить public и Caddy, убрать три новых mount из compose,
 вернуть сохранённые значения InstallationConfig и цвет inbox, очистить
 GlobalConfig cache, пересоздать rails. Переписки и настройки интеграций
 изменять не требуется. После обновления версии Chatwoot шаблон нужно
